@@ -1,0 +1,440 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="1352" viewBox="0 0 1600 1352" role="img" aria-labelledby="title desc"><title id="title">Revo2 · Real2Sim2Real Harness</title><desc id="desc">历史编排、双任务动作与视觉生产、同指令读回复核、教师比较及独立合成沙盒。实机反馈路径待验证。</desc><defs>
+<marker id="arr264FC1" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9.8" refY="5" orient="auto"><path d="M0 0L10 5L0 10L2.2 5Z" fill="#264FC1"/></marker>
+<marker id="arr00776E" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9.8" refY="5" orient="auto"><path d="M0 0L10 5L0 10L2.2 5Z" fill="#00776E"/></marker>
+<marker id="arr146356" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9.8" refY="5" orient="auto"><path d="M0 0L10 5L0 10L2.2 5Z" fill="#146356"/></marker>
+<marker id="arr175477" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9.8" refY="5" orient="auto"><path d="M0 0L10 5L0 10L2.2 5Z" fill="#175477"/></marker>
+<marker id="arr112844" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9.8" refY="5" orient="auto"><path d="M0 0L10 5L0 10L2.2 5Z" fill="#112844"/></marker>
+<marker id="arr425C73" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9.8" refY="5" orient="auto"><path d="M0 0L10 5L0 10L2.2 5Z" fill="#425C73"/></marker>
+<marker id="arr7244A2" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9.8" refY="5" orient="auto"><path d="M0 0L10 5L0 10L2.2 5Z" fill="#7244A2"/></marker>
+<marker id="arrA14A0A" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9.8" refY="5" orient="auto"><path d="M0 0L10 5L0 10L2.2 5Z" fill="#A14A0A"/></marker>
+<marker id="arrFFFFFF" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9.8" refY="5" orient="auto"><path d="M0 0L10 5L0 10L2.2 5Z" fill="#FFFFFF"/></marker>
+<linearGradient id="band" x2="1" y2=".75"><stop stop-color="#112542"/><stop offset="1" stop-color="#153E58"/></linearGradient>
+<linearGradient id="metal" x2="1" y2=".75"><stop stop-color="#F6FCFF"/><stop offset="1" stop-color="#739EB9"/></linearGradient>
+<linearGradient id="chassis" x2="1" y2=".75"><stop stop-color="#4C7190"/><stop offset="1" stop-color="#1D385A"/></linearGradient>
+<linearGradient id="lamp" x2="1" y2=".75"><stop stop-color="#FCF9C7"/><stop offset="1" stop-color="#80E8D5"/></linearGradient>
+<linearGradient id="drawing" x2="1" y2=".75"><stop stop-color="#113858"/><stop offset="1" stop-color="#165E6B"/></linearGradient>
+<linearGradient id="sky" x2="1" y2=".75"><stop stop-color="#F1F6FF"/><stop offset="1" stop-color="#E0EEFA"/></linearGradient>
+<linearGradient id="page" x2="1" y2=".75"><stop stop-color="#FFFFFF"/><stop offset="1" stop-color="#F6F9FC"/></linearGradient>
+<linearGradient id="foil" x2="1" y2=".75"><stop stop-color="#E8F5FF"/><stop offset="1" stop-color="#9DAFD5"/></linearGradient>
+<pattern id="mesh" x="0" y="0" width="32" height="16" patternUnits="userSpaceOnUse"><path d="M0,8L16,0L32,8L16,16Z" fill="none" stroke="#AAE5F7" opacity=".23" stroke-width=".8"/></pattern>
+ <style>text{font-family:"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif} .m{font-family:Menlo,Consolas,"PingFang SC",monospace;letter-spacing:.22px}</style></defs>
+<rect x="0" y="0" width="1600" height="1352" rx="0" fill="url(#page)" stroke="none" stroke-width="1.45" />
+<g transform="translate(31 24) scale(1.3333333333333333)">
+<path d="M1 7l11-5 11 5-11 5ZM1 12l11 5 11-5M1 17l11 5 11-5" stroke="#264FC1" stroke-width="1.95" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="76" y="50" font-size="32" font-weight="760" fill="#112844" text-anchor="start" class="" data-max="0">Real2Sim2Real   /   Revo2</text>
+<text x="550" y="49" font-size="19" font-weight="620" fill="#425C73" text-anchor="start" class="" data-max="0">agenticSTAR    ·    Harness</text>
+<path d="M876 40h32" stroke="#00776E" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#arr00776E)"/>
+<text x="920" y="46" font-size="17" font-weight="650" fill="#00776E" text-anchor="start" class="" data-max="0">项目记录</text>
+<path d="M1040 40h32" stroke="#264FC1" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 6" marker-end="url(#arr264FC1)"/>
+<text x="1084" y="46" font-size="17" font-weight="650" fill="#264FC1" text-anchor="start" class="" data-max="0">方法 / 接口</text>
+<path d="M1207 40h32" stroke="#7244A2" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#arr7244A2)"/>
+<text x="1251" y="46" font-size="17" font-weight="650" fill="#7244A2" text-anchor="start" class="" data-max="0">合成测试</text>
+<path d="M1377 40h32" stroke="#A14A0A" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#arrA14A0A)"/>
+<text x="1421" y="46" font-size="17" font-weight="650" fill="#A14A0A" text-anchor="start" class="" data-max="0">待验证 / 规划</text>
+<rect x="28" y="80" width="1544" height="108" rx="16" fill="url(#band)" stroke="none" stroke-width="1.45" />
+<text x="50" y="119" font-size="23" font-weight="720" fill="#FFFFFF" text-anchor="start" class="" data-max="0">Agent Harness</text>
+<text x="50" y="155" font-size="17.5" font-weight="620" fill="#B0DCED" text-anchor="start" class="" data-max="0">历史 16 阶段调度</text>
+<path d="M241 100v68" stroke="#476283" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="263" y="111" font-size="18" font-weight="650" fill="#81EAD8" text-anchor="start" class="" data-max="0">01–03　观测</text>
+<text x="263" y="141" font-size="18.5" font-weight="655" fill="#FFFFFF" text-anchor="start" class="" data-max="0">相机 · 深度 · 掩码</text>
+<text x="263" y="168" font-size="16" font-weight="480" fill="#C9DEEE" text-anchor="start" class="" data-max="0">区分视频与预计算输入</text>
+<path d="M488 100v68" stroke="#476283" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="510" y="111" font-size="18" font-weight="650" fill="#81EAD8" text-anchor="start" class="" data-max="0">04–08　资产</text>
+<text x="510" y="141" font-size="18.5" font-weight="655" fill="#FFFFFF" text-anchor="start" class="" data-max="0">环境 · 物体 · 物性</text>
+<text x="510" y="168" font-size="16" font-weight="480" fill="#C9DEEE" text-anchor="start" class="" data-max="0">写入几何和参数来源</text>
+<path d="M733 100v68" stroke="#476283" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="755" y="111" font-size="18" font-weight="650" fill="#81EAD8" text-anchor="start" class="" data-max="0">09–11　装配</text>
+<text x="755" y="141" font-size="18.5" font-weight="655" fill="#FFFFFF" text-anchor="start" class="" data-max="0">动作 · 接触 · 场景</text>
+<text x="755" y="168" font-size="16" font-weight="480" fill="#C9DEEE" text-anchor="start" class="" data-max="0">统一坐标与时间索引</text>
+<path d="M990 100v68" stroke="#476283" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="1012" y="111" font-size="18" font-weight="650" fill="#81EAD8" text-anchor="start" class="" data-max="0">12–14　求解与出图</text>
+<text x="1012" y="141" font-size="18.5" font-weight="655" fill="#FFFFFF" text-anchor="start" class="" data-max="0">物理 · 背景 · 渲染</text>
+<text x="1012" y="168" font-size="16" font-weight="480" fill="#C9DEEE" text-anchor="start" class="" data-max="0">按阶段核对输入指纹</text>
+<path d="M1258 100v68" stroke="#476283" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="1280" y="111" font-size="18" font-weight="650" fill="#81EAD8" text-anchor="start" class="" data-max="0">15–16　验收与反馈</text>
+<text x="1280" y="141" font-size="18.5" font-weight="655" fill="#FFFFFF" text-anchor="start" class="" data-max="0">核验回执与失败原因</text>
+<text x="1280" y="168" font-size="16" font-weight="480" fill="#C9DEEE" text-anchor="start" class="" data-max="0">生成修改队列，保留基线</text>
+<rect x="29" y="205" width="378" height="577" rx="16" fill="#F0F5FE" stroke="none" stroke-width="1.45" />
+<text x="45" y="241" font-size="21" font-weight="700" fill="#264FC1" text-anchor="start" class="m" data-max="0">01</text>
+<text x="89" y="241" font-size="24" font-weight="740" fill="#112844" text-anchor="start" class="" data-max="0">真机与遥操</text>
+<text x="390" y="241" font-size="15.7" font-weight="660" fill="#264FC1" text-anchor="end" class="m" data-max="0">REAL</text>
+<g transform="translate(43 258)">
+<clipPath id="clip1"><rect x="0" y="0" width="350" height="141" rx="11"/></clipPath><image x="0" y="0" width="350" height="141" preserveAspectRatio="xMidYMid slice" clip-path="url(#clip1)" xlink:href="data:image/jpeg;base64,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"/>
+<rect x="10" y="101" width="155" height="29" rx="14.5" fill="#102E45" stroke="none" stroke-width="1.45" />
+<text x="87.5" y="121.164" font-size="16" font-weight="660" fill="#FFFFFF" text-anchor="middle" class="" data-max="147">实拍  /  #4078</text>
+</g>
+<rect x="43" y="414" width="350" height="104" rx="12" fill="#FFFFFF" stroke="#C3D4DE" stroke-width="1.65" data-node="video"/>
+<g transform="translate(59 427) scale(0.9166666666666666)">
+<path d="M2 7h5l2-3h6l2 3h5v13H2ZM16 13a4 4 0 1 1-8 0a4 4 0 1 1 8 0" stroke="#00776E" stroke-width="1.95" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="91" y="446" font-size="20.2" font-weight="710" fill="#112844" text-anchor="start" class="" data-max="294">Ego 视频与相机</text>
+<text x="60" y="476" font-size="17.3" font-weight="465" fill="#425C73" text-anchor="start" class="" data-max="324">桌面、背景与关键帧</text>
+<text x="60" y="502" font-size="17.3" font-weight="465" fill="#425C73" text-anchor="start" class="" data-max="324">深度与掩码来自重建分支</text>
+<rect x="43" y="544" width="350" height="104" rx="12" fill="#FFFFFF" stroke="#C3D4DE" stroke-width="1.65" data-node="asset"/>
+<g transform="translate(59 557) scale(0.9166666666666666)">
+<path d="M2 6.5L12 1l10 5.5v11L12 23 2 17.5ZM2 6.5L12 12l10-5.5M12 12v11M7 4l10 5.5" stroke="#00776E" stroke-width="1.95" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="91" y="576" font-size="20.2" font-weight="710" fill="#112844" text-anchor="start" class="" data-max="294">机器人与物体</text>
+<text x="60" y="606" font-size="17.3" font-weight="465" fill="#425C73" text-anchor="start" class="" data-max="324">Revo2 描述、网格、物性先验</text>
+<text x="60" y="632" font-size="17.3" font-weight="465" fill="#425C73" text-anchor="start" class="" data-max="324">固定手部版本，物体按任务替换</text>
+<rect x="43" y="674" width="350" height="104" rx="12" fill="#FFFFFF" stroke="#C3D4DE" stroke-width="1.65" data-node="teleop"/>
+<g transform="translate(59 687) scale(0.9166666666666666)">
+<path d="M2 12h4l3-8 5 16 3-8h5" stroke="#00776E" stroke-width="1.95" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="91" y="706" font-size="20.2" font-weight="710" fill="#112844" text-anchor="start" class="" data-max="294">遥操与时间轴</text>
+<text x="60" y="736" font-size="17.3" font-weight="465" fill="#425C73" text-anchor="start" class="" data-max="324">分开记录目标、编码器与时刻</text>
+<text x="60" y="762" font-size="17.3" font-weight="465" fill="#425C73" text-anchor="start" class="" data-max="324">杯 #85 重定时 · 灯 #4078 保留目标</text>
+<rect x="417" y="205" width="378" height="577" rx="16" fill="#EFF6F9" stroke="none" stroke-width="1.45" />
+<text x="433" y="241" font-size="21" font-weight="700" fill="#175477" text-anchor="start" class="m" data-max="0">02</text>
+<text x="477" y="241" font-size="24" font-weight="740" fill="#112844" text-anchor="start" class="" data-max="0">数字孪生</text>
+<text x="778" y="241" font-size="15.7" font-weight="660" fill="#175477" text-anchor="end" class="m" data-max="0">REAL2SIM</text>
+<g transform="translate(431 258)">
+<rect x="0" y="0" width="350" height="141" rx="10" fill="url(#drawing)" stroke="none" stroke-width="1.45" />
+<g transform="translate(28,0) scale(.92)">
+<g transform="translate(0 0)">
+<rect x="0" y="0" width="322" height="152" rx="10" fill="url(#drawing)" stroke="none" stroke-width="1.45" />
+<rect x="0" y="0" width="322" height="152" rx="10" fill="url(#mesh)" stroke="none" stroke-width="1.45" />
+<path d="M40 113v-47M40 113l38 16M40 113l-26 16" stroke="#B4DBF4" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="34" y="60" font-size="13" font-weight="600" fill="#D8F5FF" text-anchor="start" class="" data-max="0">Z</text>
+<text x="82" y="135" font-size="13" font-weight="600" fill="#D8F5FF" text-anchor="start" class="" data-max="0">X</text>
+<text x="6" y="143" font-size="13" font-weight="600" fill="#D8F5FF" text-anchor="start" class="" data-max="0">Y</text>
+<path d="M137 8V146M81 60H193" stroke="#8FF6EB" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<ellipse cx="137" cy="129" rx="48" ry="13" fill="#123A4C" stroke="#72C8CC" stroke-width="1.3"/>
+<ellipse cx="137" cy="129" rx="35" ry="9" fill="#123A4C" stroke="#9FF7E5" stroke-width="1.3"/>
+<path d="M125 112L125 98Q125 84 114 75C88 42 118 24 137 24S186 42 160 75Q149 86 149 98V112L143 118H131Z" stroke="#B6F8EE" stroke-width="2" fill="url(#lamp)" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M124 92l26 -3" stroke="#206F7F" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M124 98l26 -3" stroke="#206F7F" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M124 104l26 -3" stroke="#206F7F" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M124 110l26 -3" stroke="#206F7F" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M137 25Q113 50 125 86" stroke="#478C9F" stroke-width="0.95" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M137 25Q137 50 137 86" stroke="#478C9F" stroke-width="0.95" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M137 25Q161 50 149 86" stroke="#478C9F" stroke-width="0.95" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<ellipse cx="137" cy="49" rx="31" ry="5" fill="none" stroke="#478C9F" stroke-width="1"/>
+<ellipse cx="137" cy="65" rx="28" ry="5" fill="none" stroke="#478C9F" stroke-width="1"/>
+<ellipse cx="137" cy="79" rx="18" ry="5" fill="none" stroke="#478C9F" stroke-width="1"/>
+<path d="M316 89L273 75L264 111L301 137Z" stroke="#B6D7ED" stroke-width="1.6" fill="url(#chassis)" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M310 85l-11 47m-8-53-12 44" stroke="#A9D8E5" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M278 81L233 41L209 49L195 85L228 118L263 111Z" stroke="#C8EDFF" stroke-width="1.5" fill="url(#metal)" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M229 60l37 27-6 15-28 3-20-23Z" stroke="#466986" stroke-width="1.5" fill="url(#chassis)" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M229 51L202 26" stroke="#112D44" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M229 51L202 26" stroke="#99B8CE" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M229 51L202 26" stroke="#F9FFFF" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="229" cy="51" r="4.55" fill="#17374B" stroke="#88CADA" stroke-width="1.25"/>
+<circle cx="229" cy="51" r="1.6" fill="#A3FBFA" stroke="none" stroke-width="1.5"/>
+<path d="M202 26L170 16" stroke="#112D44" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M202 26L170 16" stroke="#E0F3FF" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M202 26L170 16" stroke="#F9FFFF" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="202" cy="26" r="4.55" fill="#17374B" stroke="#88CADA" stroke-width="1.25"/>
+<circle cx="202" cy="26" r="1.6" fill="#A3FBFA" stroke="none" stroke-width="1.5"/>
+<path d="M170 16L149 20" stroke="#112D44" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M170 16L149 20" stroke="#E0F3FF" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M170 16L149 20" stroke="#F9FFFF" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="170" cy="16" r="4.55" fill="#17374B" stroke="#88CADA" stroke-width="1.25"/>
+<circle cx="170" cy="16" r="1.6" fill="#A3FBFA" stroke="none" stroke-width="1.5"/>
+<path d="M213 67L192 39" stroke="#112D44" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M213 67L192 39" stroke="#99B8CE" stroke-width="15" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M213 67L192 39" stroke="#F9FFFF" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="213" cy="67" r="5.25" fill="#17374B" stroke="#88CADA" stroke-width="1.25"/>
+<circle cx="213" cy="67" r="1.6" fill="#A3FBFA" stroke="none" stroke-width="1.5"/>
+<path d="M192 39L166 31" stroke="#112D44" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M192 39L166 31" stroke="#E0F3FF" stroke-width="15" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M192 39L166 31" stroke="#F9FFFF" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="192" cy="39" r="5.25" fill="#17374B" stroke="#88CADA" stroke-width="1.25"/>
+<circle cx="192" cy="39" r="1.6" fill="#A3FBFA" stroke="none" stroke-width="1.5"/>
+<path d="M166 31L154 38" stroke="#112D44" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M166 31L154 38" stroke="#E0F3FF" stroke-width="15" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M166 31L154 38" stroke="#F9FFFF" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="166" cy="31" r="5.25" fill="#17374B" stroke="#88CADA" stroke-width="1.25"/>
+<circle cx="166" cy="31" r="1.6" fill="#A3FBFA" stroke="none" stroke-width="1.5"/>
+<path d="M205 79L188 56" stroke="#112D44" stroke-width="17" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M205 79L188 56" stroke="#99B8CE" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M205 79L188 56" stroke="#F9FFFF" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="205" cy="79" r="4.8999999999999995" fill="#17374B" stroke="#88CADA" stroke-width="1.25"/>
+<circle cx="205" cy="79" r="1.6" fill="#A3FBFA" stroke="none" stroke-width="1.5"/>
+<path d="M188 56L175 49" stroke="#112D44" stroke-width="17" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M188 56L175 49" stroke="#E0F3FF" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M188 56L175 49" stroke="#F9FFFF" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="188" cy="56" r="4.8999999999999995" fill="#17374B" stroke="#88CADA" stroke-width="1.25"/>
+<circle cx="188" cy="56" r="1.6" fill="#A3FBFA" stroke="none" stroke-width="1.5"/>
+<path d="M244 99L215 111" stroke="#112D44" stroke-width="21" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M244 99L215 111" stroke="#99B8CE" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M244 99L215 111" stroke="#F9FFFF" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="244" cy="99" r="6.3" fill="#17374B" stroke="#88CADA" stroke-width="1.25"/>
+<circle cx="244" cy="99" r="1.6" fill="#A3FBFA" stroke="none" stroke-width="1.5"/>
+<path d="M215 111L188 98" stroke="#112D44" stroke-width="21" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M215 111L188 98" stroke="#E0F3FF" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M215 111L188 98" stroke="#F9FFFF" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="215" cy="111" r="6.3" fill="#17374B" stroke="#88CADA" stroke-width="1.25"/>
+<circle cx="215" cy="111" r="1.6" fill="#A3FBFA" stroke="none" stroke-width="1.5"/>
+<path d="M188 98L169 78" stroke="#112D44" stroke-width="21" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M188 98L169 78" stroke="#E0F3FF" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M188 98L169 78" stroke="#F9FFFF" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="188" cy="98" r="6.3" fill="#17374B" stroke="#88CADA" stroke-width="1.25"/>
+<circle cx="188" cy="98" r="1.6" fill="#A3FBFA" stroke="none" stroke-width="1.5"/>
+<circle cx="154" cy="38" r="6.2" fill="none" stroke="#FEEE97" stroke-width="1.6"/>
+<circle cx="154" cy="38" r="2.8" fill="#FBE780" stroke="none" stroke-width="1.5"/>
+<circle cx="169" cy="78" r="6.2" fill="none" stroke="#FEEE97" stroke-width="1.6"/>
+<circle cx="169" cy="78" r="2.8" fill="#FBE780" stroke="none" stroke-width="1.5"/>
+<rect x="9" y="9" width="92" height="25" rx="12.5" fill="#0E2A40" stroke="none" stroke-width="1.45" />
+<text x="55.0" y="26.81" font-size="15" font-weight="660" fill="#CBFFFA" text-anchor="middle" class="" data-max="84">几何示意</text>
+</g>
+</g>
+</g>
+<rect x="431" y="414" width="350" height="104" rx="12" fill="#FFFFFF" stroke="#C3D4DE" stroke-width="1.65" data-node="camera"/>
+<g transform="translate(447 427) scale(0.9166666666666666)">
+<path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6M8 12h8M12 8v8" stroke="#00776E" stroke-width="1.95" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="479" y="446" font-size="20.2" font-weight="710" fill="#112844" text-anchor="start" class="" data-max="294">视角与场景配准</text>
+<text x="448" y="476" font-size="17.3" font-weight="465" fill="#425C73" text-anchor="start" class="" data-max="324">纸杯用纸盒角点估计视角</text>
+<text x="448" y="502" font-size="17.3" font-weight="465" fill="#425C73" text-anchor="start" class="" data-max="324">灯泡按时刻插值相机，投影背景</text>
+<rect x="431" y="544" width="350" height="104" rx="12" fill="#FFFFFF" stroke="#C3D4DE" stroke-width="1.65" data-node="model"/>
+<g transform="translate(447 557) scale(0.9166666666666666)">
+<path d="M5 13V7a2 2 0 0 1 4 0v5-8a2 2 0 0 1 4 0v8-6a2 2 0 0 1 4 0v7-4a2 2 0 0 1 4 0v7c0 8-10 8-13 5l-6-7q-1-4 3-1l3 3" stroke="#00776E" stroke-width="1.95" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="479" y="576" font-size="20.2" font-weight="710" fill="#112844" text-anchor="start" class="" data-max="294">手部驱动与碰撞体</text>
+<text x="448" y="606" font-size="17.3" font-weight="465" fill="#425C73" text-anchor="start" class="" data-max="324">6 个主动关节 + 5 个联动关节</text>
+<text x="448" y="632" font-size="17.3" font-weight="465" fill="#425C73" text-anchor="start" class="" data-max="324">杯 D14 / 灯 D 带载 · 独立碰撞几何</text>
+<rect x="431" y="674" width="350" height="104" rx="12" fill="url(#band)" stroke="none" stroke-width="1.65" data-node="scene"/>
+<g transform="translate(447 687) scale(0.9166666666666666)">
+<path d="M1 7l11-5 11 5-11 5ZM1 12l11 5 11-5M1 17l11 5 11-5" stroke="#80ECDC" stroke-width="1.95" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="479" y="706" font-size="20.2" font-weight="710" fill="#FFFFFF" text-anchor="start" class="" data-max="294">组装 MJCF 与控制轨迹</text>
+<text x="448" y="736" font-size="17.3" font-weight="465" fill="#DFEFF9" text-anchor="start" class="" data-max="324">采样物体条件，求解腕部运动</text>
+<text x="448" y="762" font-size="17.3" font-weight="465" fill="#DFEFF9" text-anchor="start" class="" data-max="324">发送六路目标，反馈仅用于比较</text>
+<rect x="805" y="205" width="378" height="577" rx="16" fill="#EBF8F5" stroke="none" stroke-width="1.45" />
+<text x="821" y="241" font-size="21" font-weight="700" fill="#00776E" text-anchor="start" class="m" data-max="0">03</text>
+<text x="865" y="241" font-size="24" font-weight="740" fill="#112844" text-anchor="start" class="" data-max="0">物理与成像</text>
+<text x="1166" y="241" font-size="15.7" font-weight="660" fill="#00776E" text-anchor="end" class="m" data-max="0">SIM</text>
+<g transform="translate(819 258)">
+<clipPath id="clip2"><rect x="0" y="0" width="171" height="141" rx="10"/></clipPath><image x="0" y="0" width="171" height="141" preserveAspectRatio="xMidYMid slice" clip-path="url(#clip2)" xlink:href="data:image/jpeg;base64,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"/>
+<rect x="8" y="103" width="95" height="27" rx="13.5" fill="#004E4E" stroke="none" stroke-width="1.45" />
+<text x="55.5" y="121.987" font-size="15.5" font-weight="660" fill="#FFFFFF" text-anchor="middle" class="" data-max="87">仿真 · 杯</text>
+<clipPath id="clip3"><rect x="179" y="0" width="171" height="141" rx="10"/></clipPath><image x="179" y="0" width="171" height="141" preserveAspectRatio="xMidYMid slice" clip-path="url(#clip3)" xlink:href="data:image/jpeg;base64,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"/>
+<rect x="187" y="103" width="95" height="27" rx="13.5" fill="#004E4E" stroke="none" stroke-width="1.45" />
+<text x="234.5" y="121.987" font-size="15.5" font-weight="660" fill="#FFFFFF" text-anchor="middle" class="" data-max="87">仿真 · 灯</text>
+</g>
+<rect x="819" y="414" width="350" height="104" rx="12" fill="#FFFFFF" stroke="#C3D4DE" stroke-width="1.65" data-node="render"/>
+<g transform="translate(835 427) scale(0.9166666666666666)">
+<path d="M2 7h5l2-3h6l2 3h5v13H2ZM16 13a4 4 0 1 1-8 0a4 4 0 1 1 8 0" stroke="#00776E" stroke-width="1.95" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="867" y="446" font-size="20.2" font-weight="710" fill="#112844" text-anchor="start" class="" data-max="294">Cycles 渲染与视觉检查</text>
+<text x="836" y="476" font-size="17.3" font-weight="465" fill="#425C73" text-anchor="start" class="" data-max="324">用 125 μs 原生轨迹生成 RGB</text>
+<text x="836" y="502" font-size="17.3" font-weight="465" fill="#425C73" text-anchor="start" class="" data-max="324">核对可见性、时间戳和样本关联</text>
+<rect x="819" y="544" width="350" height="104" rx="12" fill="#FFFFFF" stroke="#C3D4DE" stroke-width="1.65" data-node="gate"/>
+<g transform="translate(835 557) scale(0.9166666666666666)">
+<path d="M12 2L3 5v7q0 6 9 10q9-4 9-10V5ZM8 12l3 3 5-6" stroke="#00776E" stroke-width="1.95" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="867" y="576" font-size="20.2" font-weight="710" fill="#112844" text-anchor="start" class="" data-max="294">任务与接触验收</text>
+<text x="836" y="606" font-size="17.3" font-weight="465" fill="#425C73" text-anchor="start" class="" data-max="324">杯查回碰、直立与承重</text>
+<text x="836" y="632" font-size="17.3" font-weight="465" fill="#425C73" text-anchor="start" class="" data-max="324">灯查灯座支撑与中心偏差</text>
+<rect x="819" y="674" width="350" height="104" rx="12" fill="url(#band)" stroke="none" stroke-width="1.65" data-node="solver"/>
+<g transform="translate(835 687) scale(0.9166666666666666)">
+<path d="M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3ZM14 14h7v7h-7Z" stroke="#80ECDC" stroke-width="1.95" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="867" y="706" font-size="20.2" font-weight="710" fill="#FFFFFF" text-anchor="start" class="" data-max="294">同一控制序列，四次回放</text>
+<text x="836" y="736" font-size="17.3" font-weight="465" fill="#DFEFF9" text-anchor="start" class="" data-max="324">MuJoCo 与 Newton SolverMuJoCo</text>
+<text x="836" y="762" font-size="17.3" font-weight="465" fill="#DFEFF9" text-anchor="start" class="" data-max="324">各 125 / 250 μs，共享求解体系</text>
+<rect x="1193" y="205" width="378" height="577" rx="16" fill="#F0F4FA" stroke="none" stroke-width="1.45" />
+<text x="1209" y="241" font-size="21" font-weight="700" fill="#112844" text-anchor="start" class="m" data-max="0">04</text>
+<text x="1253" y="241" font-size="24" font-weight="740" fill="#112844" text-anchor="start" class="" data-max="0">学习与验证</text>
+<text x="1554" y="241" font-size="15.7" font-weight="660" fill="#112844" text-anchor="end" class="m" data-max="0">SIM2REAL</text>
+<g transform="translate(1207 258)">
+<rect x="0" y="0" width="350" height="141" rx="10" fill="url(#band)" stroke="none" stroke-width="1.45" />
+<rect x="15" y="34" width="83" height="67" rx="6" fill="#33877F" stroke="#A2EEE6" stroke-width="1.45" />
+<rect x="22" y="27" width="83" height="67" rx="6" fill="#33877F" stroke="#A2EEE6" stroke-width="1.45" />
+<rect x="29" y="20" width="83" height="67" rx="6" fill="#33877F" stroke="#A2EEE6" stroke-width="1.45" />
+<clipPath id="clip4"><rect x="30" y="21" width="81" height="65" rx="6"/></clipPath><image x="30" y="21" width="81" height="65" preserveAspectRatio="xMidYMid slice" clip-path="url(#clip4)" xlink:href="data:image/jpeg;base64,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"/>
+<path d="M132 29l11 -8v56l-11 8Z" stroke="#B8E1FF" stroke-width="1" fill="#4771AB" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M147 29l11 -8v56l-11 8Z" stroke="#B8E1FF" stroke-width="1" fill="#4A91C9" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M162 29l11 -8v56l-11 8Z" stroke="#B8E1FF" stroke-width="1" fill="#549AD6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M177 29l11 -8v56l-11 8Z" stroke="#B8E1FF" stroke-width="1" fill="#34859B" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M192 29l11 -8v56l-11 8Z" stroke="#B8E1FF" stroke-width="1" fill="#247580" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="226" y="22" width="8" height="8" rx="1.5" fill="#CCE9FF" stroke="none" stroke-width="1.45" />
+<rect x="236" y="22" width="8" height="8" rx="1.5" fill="#CCE9FF" stroke="none" stroke-width="1.45" />
+<rect x="246" y="22" width="8" height="8" rx="1.5" fill="#CCE9FF" stroke="none" stroke-width="1.45" />
+<rect x="256" y="22" width="8" height="8" rx="1.5" fill="#5EC8C9" stroke="none" stroke-width="1.45" />
+<rect x="266" y="22" width="8" height="8" rx="1.5" fill="#5EC8C9" stroke="none" stroke-width="1.45" />
+<rect x="276" y="22" width="8" height="8" rx="1.5" fill="#5EC8C9" stroke="none" stroke-width="1.45" />
+<rect x="286" y="22" width="8" height="8" rx="1.5" fill="#7CEBD5" stroke="none" stroke-width="1.45" />
+<rect x="296" y="22" width="8" height="8" rx="1.5" fill="#7CEBD5" stroke="none" stroke-width="1.45" />
+<rect x="306" y="22" width="8" height="8" rx="1.5" fill="#7CEBD5" stroke="none" stroke-width="1.45" />
+<rect x="316" y="22" width="8" height="8" rx="1.5" fill="#5F85BC" stroke="none" stroke-width="1.45" />
+<rect x="226" y="32" width="8" height="8" rx="1.5" fill="#7CEBD5" stroke="none" stroke-width="1.45" />
+<rect x="236" y="32" width="8" height="8" rx="1.5" fill="#7CEBD5" stroke="none" stroke-width="1.45" />
+<rect x="246" y="32" width="8" height="8" rx="1.5" fill="#7CEBD5" stroke="none" stroke-width="1.45" />
+<rect x="256" y="32" width="8" height="8" rx="1.5" fill="#5F85BC" stroke="none" stroke-width="1.45" />
+<rect x="266" y="32" width="8" height="8" rx="1.5" fill="#5F85BC" stroke="none" stroke-width="1.45" />
+<rect x="276" y="32" width="8" height="8" rx="1.5" fill="#346893" stroke="none" stroke-width="1.45" />
+<rect x="286" y="32" width="8" height="8" rx="1.5" fill="#CCE9FF" stroke="none" stroke-width="1.45" />
+<rect x="296" y="32" width="8" height="8" rx="1.5" fill="#CCE9FF" stroke="none" stroke-width="1.45" />
+<rect x="306" y="32" width="8" height="8" rx="1.5" fill="#CCE9FF" stroke="none" stroke-width="1.45" />
+<rect x="316" y="32" width="8" height="8" rx="1.5" fill="#5EC8C9" stroke="none" stroke-width="1.45" />
+<rect x="226" y="42" width="8" height="8" rx="1.5" fill="#346893" stroke="none" stroke-width="1.45" />
+<rect x="236" y="42" width="8" height="8" rx="1.5" fill="#346893" stroke="none" stroke-width="1.45" />
+<rect x="246" y="42" width="8" height="8" rx="1.5" fill="#346893" stroke="none" stroke-width="1.45" />
+<rect x="256" y="42" width="8" height="8" rx="1.5" fill="#CCE9FF" stroke="none" stroke-width="1.45" />
+<rect x="266" y="42" width="8" height="8" rx="1.5" fill="#CCE9FF" stroke="none" stroke-width="1.45" />
+<rect x="276" y="42" width="8" height="8" rx="1.5" fill="#7CEBD5" stroke="none" stroke-width="1.45" />
+<rect x="286" y="42" width="8" height="8" rx="1.5" fill="#5F85BC" stroke="none" stroke-width="1.45" />
+<rect x="296" y="42" width="8" height="8" rx="1.5" fill="#5F85BC" stroke="none" stroke-width="1.45" />
+<rect x="306" y="42" width="8" height="8" rx="1.5" fill="#5F85BC" stroke="none" stroke-width="1.45" />
+<rect x="316" y="42" width="8" height="8" rx="1.5" fill="#346893" stroke="none" stroke-width="1.45" />
+<rect x="226" y="52" width="8" height="8" rx="1.5" fill="#5EC8C9" stroke="none" stroke-width="1.45" />
+<rect x="236" y="52" width="8" height="8" rx="1.5" fill="#5EC8C9" stroke="none" stroke-width="1.45" />
+<rect x="246" y="52" width="8" height="8" rx="1.5" fill="#5EC8C9" stroke="none" stroke-width="1.45" />
+<rect x="256" y="52" width="8" height="8" rx="1.5" fill="#7CEBD5" stroke="none" stroke-width="1.45" />
+<rect x="266" y="52" width="8" height="8" rx="1.5" fill="#7CEBD5" stroke="none" stroke-width="1.45" />
+<rect x="276" y="52" width="8" height="8" rx="1.5" fill="#CCE9FF" stroke="none" stroke-width="1.45" />
+<rect x="286" y="52" width="8" height="8" rx="1.5" fill="#5EC8C9" stroke="none" stroke-width="1.45" />
+<rect x="296" y="52" width="8" height="8" rx="1.5" fill="#5EC8C9" stroke="none" stroke-width="1.45" />
+<rect x="306" y="52" width="8" height="8" rx="1.5" fill="#5EC8C9" stroke="none" stroke-width="1.45" />
+<rect x="316" y="52" width="8" height="8" rx="1.5" fill="#7CEBD5" stroke="none" stroke-width="1.45" />
+<rect x="226" y="62" width="8" height="8" rx="1.5" fill="#5F85BC" stroke="none" stroke-width="1.45" />
+<rect x="236" y="62" width="8" height="8" rx="1.5" fill="#5F85BC" stroke="none" stroke-width="1.45" />
+<rect x="246" y="62" width="8" height="8" rx="1.5" fill="#5F85BC" stroke="none" stroke-width="1.45" />
+<rect x="256" y="62" width="8" height="8" rx="1.5" fill="#346893" stroke="none" stroke-width="1.45" />
+<rect x="266" y="62" width="8" height="8" rx="1.5" fill="#346893" stroke="none" stroke-width="1.45" />
+<rect x="276" y="62" width="8" height="8" rx="1.5" fill="#5F85BC" stroke="none" stroke-width="1.45" />
+<rect x="286" y="62" width="8" height="8" rx="1.5" fill="#346893" stroke="none" stroke-width="1.45" />
+<rect x="296" y="62" width="8" height="8" rx="1.5" fill="#346893" stroke="none" stroke-width="1.45" />
+<rect x="306" y="62" width="8" height="8" rx="1.5" fill="#346893" stroke="none" stroke-width="1.45" />
+<rect x="316" y="62" width="8" height="8" rx="1.5" fill="#CCE9FF" stroke="none" stroke-width="1.45" />
+<rect x="226" y="72" width="8" height="8" rx="1.5" fill="#CCE9FF" stroke="none" stroke-width="1.45" />
+<rect x="236" y="72" width="8" height="8" rx="1.5" fill="#CCE9FF" stroke="none" stroke-width="1.45" />
+<rect x="246" y="72" width="8" height="8" rx="1.5" fill="#CCE9FF" stroke="none" stroke-width="1.45" />
+<rect x="256" y="72" width="8" height="8" rx="1.5" fill="#5EC8C9" stroke="none" stroke-width="1.45" />
+<rect x="266" y="72" width="8" height="8" rx="1.5" fill="#5EC8C9" stroke="none" stroke-width="1.45" />
+<rect x="276" y="72" width="8" height="8" rx="1.5" fill="#5EC8C9" stroke="none" stroke-width="1.45" />
+<rect x="286" y="72" width="8" height="8" rx="1.5" fill="#7CEBD5" stroke="none" stroke-width="1.45" />
+<rect x="296" y="72" width="8" height="8" rx="1.5" fill="#7CEBD5" stroke="none" stroke-width="1.45" />
+<rect x="306" y="72" width="8" height="8" rx="1.5" fill="#7CEBD5" stroke="none" stroke-width="1.45" />
+<rect x="316" y="72" width="8" height="8" rx="1.5" fill="#5F85BC" stroke="none" stroke-width="1.45" />
+<text x="65" y="119" font-size="17.5" font-weight="590" fill="#ECFBFF" text-anchor="middle" class="" data-max="0">观测</text>
+<text x="166" y="119" font-size="17.5" font-weight="590" fill="#ECFBFF" text-anchor="middle" class="" data-max="0">模型</text>
+<text x="276" y="119" font-size="17.5" font-weight="590" fill="#ECFBFF" text-anchor="middle" class="" data-max="0">动作块</text>
+</g>
+<rect x="1207" y="414" width="350" height="104" rx="12" fill="url(#band)" stroke="none" stroke-width="1.65" data-node="frozen"/>
+<g transform="translate(1223 427) scale(0.9166666666666666)">
+<path d="M3 6a9 3.4 0 1 0 18 0a9 3.4 0 1 0-18 0v12a9 3.4 0 1 0 18 0V6M3 12a9 3.4 0 1 0 18 0" stroke="#80ECDC" stroke-width="1.95" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="1255" y="446" font-size="20.2" font-weight="710" fill="#FFFFFF" text-anchor="start" class="" data-max="294">样本冻结与分区</text>
+<text x="1224" y="476" font-size="17.3" font-weight="465" fill="#DFEFF9" text-anchor="start" class="" data-max="324">RGB、动作前状态、位置目标</text>
+<text x="1224" y="502" font-size="17.3" font-weight="465" fill="#DFEFF9" text-anchor="start" class="" data-max="324">杯 3,000 + 灯 2,631 条仿真</text>
+<rect x="1207" y="544" width="350" height="104" rx="12" fill="#FFFFFF" stroke="#C3D4DE" stroke-width="1.65" data-node="train"/>
+<g transform="translate(1223 557) scale(0.9166666666666666)">
+<path d="M1 7l11-5 11 5-11 5ZM1 12l11 5 11-5M1 17l11 5 11-5" stroke="#00776E" stroke-width="1.95" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="1255" y="576" font-size="20.2" font-weight="710" fill="#112844" text-anchor="start" class="" data-max="294">π₀.₅ 双任务微调</text>
+<text x="1224" y="606" font-size="17.3" font-weight="465" fill="#425C73" text-anchor="start" class="" data-max="324">纯仿真与混合实拍两版</text>
+<text x="1224" y="632" font-size="17.3" font-weight="465" fill="#425C73" text-anchor="start" class="" data-max="324">两版均已完成 30,000 步训练</text>
+<rect x="1207" y="674" width="350" height="104" rx="12" fill="#EAF0FF" stroke="#264FC1" stroke-width="1.65" data-node="client"/>
+<g transform="translate(1223 687) scale(0.9166666666666666)">
+<path d="M3 5h18M3 12h18M3 19h18M8 2v6m8 1v6M10 16v6" stroke="#264FC1" stroke-width="1.95" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="1255" y="706" font-size="20.2" font-weight="710" fill="#112844" text-anchor="start" class="" data-max="294">推理客户端接口</text>
+<text x="1224" y="736" font-size="17.3" font-weight="465" fill="#425C73" text-anchor="start" class="" data-max="324">历史图像 + 任务提示 → 动作块</text>
+<text x="1224" y="762" font-size="17.3" font-weight="465" fill="#425C73" text-anchor="start" class="" data-max="324">取首步 6 路位置，腕部由外部提供</text>
+<rect x="29" y="817" width="1155" height="127" rx="16" fill="#E3F5F1" stroke="none" stroke-width="1.45" />
+<rect x="43" y="828" width="350" height="104" rx="12" fill="#FFFFFF" stroke="#AEDCD2" stroke-width="1.65" data-node="matched"/>
+<g transform="translate(59 841) scale(0.9166666666666666)">
+<path d="M22 12a10 10 0 1 1-20 0a10 10 0 1 1 20 0M12 6v6l4 3" stroke="#00776E" stroke-width="1.95" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="91" y="860" font-size="20.2" font-weight="710" fill="#112844" text-anchor="start" class="" data-max="294">同指令复核</text>
+<text x="60" y="890" font-size="17.3" font-weight="465" fill="#425C73" text-anchor="start" class="" data-max="324">核对六轴目标、读回和主机时刻</text>
+<text x="60" y="916" font-size="17.3" font-weight="465" fill="#425C73" text-anchor="start" class="" data-max="324">7 段灯泡历史记录 · 单独统计</text>
+<rect x="431" y="828" width="350" height="104" rx="12" fill="#FFFFFF" stroke="#AEDCD2" stroke-width="1.65" data-node="fit"/>
+<g transform="translate(447 841) scale(0.9166666666666666)">
+<path d="M2 12h4l3-8 5 16 3-8h5" stroke="#00776E" stroke-width="1.95" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="479" y="860" font-size="20.2" font-weight="710" fill="#112844" text-anchor="start" class="" data-max="294">拟合读回残差</text>
+<text x="448" y="890" font-size="17.3" font-weight="465" fill="#425C73" text-anchor="start" class="" data-max="324">用 #4075–4078 估计等效时间项</text>
+<text x="448" y="916" font-size="17.3" font-weight="465" fill="#425C73" text-anchor="start" class="" data-max="324">锁住动力学，不改策略与动作</text>
+<rect x="819" y="828" width="350" height="104" rx="12" fill="#FFFFFF" stroke="#AEDCD2" stroke-width="1.65" data-node="held"/>
+<g transform="translate(835 841) scale(0.9166666666666666)">
+<path d="M2 12l7 7L22 5" stroke="#00776E" stroke-width="1.95" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="867" y="860" font-size="20.2" font-weight="710" fill="#112844" text-anchor="start" class="" data-max="294">跨记录复核 #4079–4081</text>
+<text x="836" y="890" font-size="17.3" font-weight="465" fill="#425C73" text-anchor="start" class="" data-max="324">松手 MAE  18.417 → 17.770 刻度</text>
+<text x="836" y="916" font-size="17.3" font-weight="465" fill="#425C73" text-anchor="start" class="" data-max="324">拇指仍有偏差，未更新物理模型</text>
+<rect x="1207" y="828" width="350" height="104" rx="12" fill="#FFF2DD" stroke="#A14A0A" stroke-width="1.65" data-node="realtest" stroke-dasharray="7 5"/>
+<g transform="translate(1223 841) scale(0.9166666666666666)">
+<path d="M12 2L3 5v7q0 6 9 10q9-4 9-10V5ZM8 12l3 3 5-6" stroke="#A14A0A" stroke-width="1.95" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="1255" y="860" font-size="20.2" font-weight="710" fill="#112844" text-anchor="start" class="" data-max="294">真机独立验收</text>
+<text x="1224" y="890" font-size="17.3" font-weight="465" fill="#425C73" text-anchor="start" class="" data-max="324">新会话评估抓放、回碰与越界</text>
+<text x="1224" y="916" font-size="17.3" font-weight="465" fill="#425C73" text-anchor="start" class="" data-max="324">安全与部署待验证，未切换控制</text>
+<path d="M393,466.0L431,466.0" stroke="#00776E" stroke-width="2.65" fill="none" stroke-linecap="round" stroke-linejoin="round" data-from="video" data-to="camera" data-kind="record" marker-end="url(#arr00776E)"/>
+<path d="M781,466.0L819,466.0" stroke="#00776E" stroke-width="2.65" fill="none" stroke-linecap="round" stroke-linejoin="round" data-from="camera" data-to="render" data-kind="record" marker-end="url(#arr00776E)"/>
+<path d="M393,596.0L431,596.0" stroke="#00776E" stroke-width="2.65" fill="none" stroke-linecap="round" stroke-linejoin="round" data-from="asset" data-to="model" data-kind="record" marker-end="url(#arr00776E)"/>
+<path d="M606.0,648L606.0,674" stroke="#00776E" stroke-width="2.65" fill="none" stroke-linecap="round" stroke-linejoin="round" data-from="model" data-to="scene" data-kind="record" marker-end="url(#arr00776E)"/>
+<path d="M393,726.0L431,726.0" stroke="#00776E" stroke-width="2.65" fill="none" stroke-linecap="round" stroke-linejoin="round" data-from="teleop" data-to="scene" data-kind="record" marker-end="url(#arr00776E)"/>
+<path d="M781,726.0L819,726.0" stroke="#00776E" stroke-width="2.65" fill="none" stroke-linecap="round" stroke-linejoin="round" data-from="scene" data-to="solver" data-kind="record" marker-end="url(#arr00776E)"/>
+<path d="M994.0,674L994.0,648" stroke="#00776E" stroke-width="2.65" fill="none" stroke-linecap="round" stroke-linejoin="round" data-from="solver" data-to="gate" data-kind="record" marker-end="url(#arr00776E)"/>
+<path d="M994.0,544L994.0,518" stroke="#00776E" stroke-width="2.65" fill="none" stroke-linecap="round" stroke-linejoin="round" data-from="gate" data-to="render" data-kind="record" marker-end="url(#arr00776E)"/>
+<path d="M1169,466.0L1207,466.0" stroke="#00776E" stroke-width="2.65" fill="none" stroke-linecap="round" stroke-linejoin="round" data-from="render" data-to="frozen" data-kind="record" marker-end="url(#arr00776E)"/>
+<path d="M1382.0,518L1382.0,544" stroke="#00776E" stroke-width="2.65" fill="none" stroke-linecap="round" stroke-linejoin="round" data-from="frozen" data-to="train" data-kind="record" marker-end="url(#arr00776E)"/>
+<path d="M393,880.0L431,880.0" stroke="#00776E" stroke-width="2.65" fill="none" stroke-linecap="round" stroke-linejoin="round" data-from="matched" data-to="fit" data-kind="record" marker-end="url(#arr00776E)"/>
+<path d="M781,880.0L819,880.0" stroke="#00776E" stroke-width="2.65" fill="none" stroke-linecap="round" stroke-linejoin="round" data-from="fit" data-to="held" data-kind="record" marker-end="url(#arr00776E)"/>
+<path d="M1382.0,648L1382.0,674" stroke="#264FC1" stroke-width="2.65" fill="none" stroke-linecap="round" stroke-linejoin="round" data-from="train" data-to="client" data-kind="spec" marker-end="url(#arr264FC1)" stroke-dasharray="2 6"/>
+<path d="M1382.0,778L1382.0,828" stroke="#A14A0A" stroke-width="2.65" fill="none" stroke-linecap="round" stroke-linejoin="round" data-from="client" data-to="realtest" data-kind="proposed" marker-end="url(#arrA14A0A)" stroke-dasharray="7 6"/>
+<path d="M819,594L799,594L799,700L781,700" stroke="#00776E" stroke-width="2.65" fill="none" stroke-linecap="round" stroke-linejoin="round" data-from="gate" data-to="scene" data-kind="record" marker-end="url(#arr00776E)"/>
+<rect x="536" y="786" width="178" height="24" rx="12.0" fill="#DDF6F1" stroke="none" stroke-width="1.45" />
+<text x="625.0" y="803.31" font-size="15" font-weight="660" fill="#00776E" text-anchor="middle" class="" data-max="170">灯泡失败可缩小扰动</text>
+<path d="M1050,828L1050,799L754,799L754,778" stroke="#A14A0A" stroke-width="2.65" fill="none" stroke-linecap="round" stroke-linejoin="round" data-from="held" data-to="scene" data-kind="proposed" marker-end="url(#arrA14A0A)" stroke-dasharray="7 6"/>
+<rect x="821" y="785" width="197" height="27" rx="12" fill="#fff3df" stroke="none" stroke-width="1.45" />
+<text x="919" y="804" font-size="16" font-weight="675" fill="#A14A0A" text-anchor="middle" class="" data-max="0">物理复验后才可更新</text>
+<path d="M1382,932L1382,987L218,987L218,932" stroke="#A14A0A" stroke-width="2.65" fill="none" stroke-linecap="round" stroke-linejoin="round" data-from="realtest" data-to="matched" data-kind="proposed" marker-end="url(#arrA14A0A)" stroke-dasharray="7 6"/>
+<rect x="413" y="966" width="772" height="39" rx="10" fill="#FFF7EA" stroke="none" stroke-width="1.45" />
+<text x="800" y="993" font-size="18" font-weight="640" fill="#A14A0A" text-anchor="middle" class="" data-max="0">拟议反馈　新开发会话复核同一指令，失败退回基线。最终留出不参与调参</text>
+<rect x="27" y="1018" width="1546" height="190" rx="16" fill="#EBF4F9" stroke="#CCDEEA" stroke-width="1.45" />
+<text x="48" y="1055" font-size="21" font-weight="720" fill="#112844" text-anchor="start" class="" data-max="0">教师策略怎么选？</text>
+<text x="48" y="1087" font-size="17" font-weight="600" fill="#00776E" text-anchor="start" class="" data-max="0">历史纸杯仿真</text>
+<text x="48" y="1115" font-size="17" font-weight="500" fill="#425C73" text-anchor="start" class="" data-max="0">先承重再放手</text>
+<text x="48" y="1174" font-size="16.5" font-weight="500" fill="#425C73" text-anchor="start" class="" data-max="0">独立于自由落杯批次</text>
+<rect x="260" y="1072" width="202" height="80" rx="10" fill="#FFFFFF" stroke="#C2D6E2" stroke-width="1.65" data-node="draw"/>
+<text x="361.0" y="1108.0" font-size="18.7" font-weight="710" fill="#112844" text-anchor="middle" class="" data-max="190">相同扰动布局</text>
+<text x="361.0" y="1133.0" font-size="16.2" font-weight="505" fill="#425C73" text-anchor="middle" class="" data-max="191">两个时间步都要过</text>
+<rect x="505" y="1035" width="238" height="68" rx="10" fill="#FFFFFF" stroke="#C2D6E2" stroke-width="1.65" data-node="code"/>
+<text x="624.0" y="1065.0" font-size="18.7" font-weight="710" fill="#175477" text-anchor="middle" class="" data-max="226">程序策略</text>
+<text x="624.0" y="1090.0" font-size="16.2" font-weight="505" fill="#425C73" text-anchor="middle" class="" data-max="227">跟踪误差 + 变化率阻尼</text>
+<rect x="505" y="1121" width="238" height="68" rx="10" fill="#FFFFFF" stroke="#C2D6E2" stroke-width="1.65" data-node="ppo"/>
+<text x="624.0" y="1151.0" font-size="18.7" font-weight="710" fill="#175477" text-anchor="middle" class="" data-max="226">残差 PPO</text>
+<text x="624.0" y="1176.0" font-size="16.2" font-weight="505" fill="#425C73" text-anchor="middle" class="" data-max="227">在参考动作上修正闭合</text>
+<rect x="786" y="1072" width="222" height="80" rx="10" fill="#FFFFFF" stroke="#C2D6E2" stroke-width="1.65" data-node="choose"/>
+<text x="897.0" y="1108.0" font-size="18.7" font-weight="710" fill="#112844" text-anchor="middle" class="" data-max="210">初筛各过 1 / 5</text>
+<text x="897.0" y="1133.0" font-size="16.2" font-weight="505" fill="#425C73" text-anchor="middle" class="" data-max="211">按预设规则，程序优先</text>
+<rect x="1048" y="1072" width="227" height="80" rx="10" fill="#FFFFFF" stroke="#C2D6E2" stroke-width="1.65" data-node="compare"/>
+<text x="1161.5" y="1108.0" font-size="18.7" font-weight="710" fill="#00776E" text-anchor="middle" class="" data-max="215">另 5 组确认</text>
+<text x="1161.5" y="1133.0" font-size="16.2" font-weight="505" fill="#425C73" text-anchor="middle" class="" data-max="216">程序 1 组 · PPO 3 组</text>
+<rect x="1315" y="1072" width="234" height="80" rx="10" fill="#FFFFFF" stroke="#C2D6E2" stroke-width="1.65" data-node="fallback"/>
+<text x="1432.0" y="1108.0" font-size="18.7" font-weight="710" fill="#00776E" text-anchor="middle" class="" data-max="222">离线回退仍过 3 组</text>
+<text x="1432.0" y="1133.0" font-size="16.2" font-weight="505" fill="#425C73" text-anchor="middle" class="" data-max="223">比单用 PPO 多试 4 次</text>
+<path d="M462,1095L483,1095L483,1069L505,1069" stroke="#00776E" stroke-width="2.65" fill="none" stroke-linecap="round" stroke-linejoin="round" data-from="draw" data-to="code" data-kind="record" marker-end="url(#arr00776E)"/>
+<path d="M743,1069L764,1069L764,1095L786,1095" stroke="#00776E" stroke-width="2.65" fill="none" stroke-linecap="round" stroke-linejoin="round" data-from="code" data-to="choose" data-kind="record" marker-end="url(#arr00776E)"/>
+<path d="M462,1129L483,1129L483,1155L505,1155" stroke="#00776E" stroke-width="2.65" fill="none" stroke-linecap="round" stroke-linejoin="round" data-from="draw" data-to="ppo" data-kind="record" marker-end="url(#arr00776E)"/>
+<path d="M743,1155L764,1155L764,1129L786,1129" stroke="#00776E" stroke-width="2.65" fill="none" stroke-linecap="round" stroke-linejoin="round" data-from="ppo" data-to="choose" data-kind="record" marker-end="url(#arr00776E)"/>
+<path d="M1008,1112.0L1048,1112.0" stroke="#00776E" stroke-width="2.65" fill="none" stroke-linecap="round" stroke-linejoin="round" data-from="choose" data-to="compare" data-kind="record" marker-end="url(#arr00776E)"/>
+<path d="M1275,1112.0L1315,1112.0" stroke="#00776E" stroke-width="2.65" fill="none" stroke-linecap="round" stroke-linejoin="round" data-from="compare" data-to="fallback" data-kind="record" marker-end="url(#arr00776E)"/>
+<rect x="27" y="1222" width="1546" height="109" rx="15" fill="#F1EFF9" stroke="#DACFEE" stroke-width="1.45" />
+<text x="48" y="1264" font-size="21" font-weight="720" fill="#7244A2" text-anchor="start" class="" data-max="0">隔离沙盒 v4</text>
+<text x="48" y="1297" font-size="17" font-weight="520" fill="#425C73" text-anchor="start" class="" data-max="0">仅合成数据验证</text>
+<rect x="245" y="1238" width="225" height="76" rx="10" fill="#FFFFFF" stroke="#C2D6E2" stroke-width="1.65" data-node="clock"/>
+<text x="357.5" y="1272.0" font-size="18.7" font-weight="710" fill="#7244A2" text-anchor="middle" class="" data-max="213">合成事件</text>
+<text x="357.5" y="1297.0" font-size="16.2" font-weight="505" fill="#425C73" text-anchor="middle" class="" data-max="214">通道顺序与时钟</text>
+<rect x="502" y="1238" width="225" height="76" rx="10" fill="#FFFFFF" stroke="#C2D6E2" stroke-width="1.65" data-node="sysid"/>
+<text x="614.5" y="1272.0" font-size="18.7" font-weight="710" fill="#7244A2" text-anchor="middle" class="" data-max="213">同指令辨识</text>
+<text x="614.5" y="1297.0" font-size="16.2" font-weight="505" fill="#425C73" text-anchor="middle" class="" data-max="214">多速度 · 摩擦 · 回差</text>
+<path d="M470,1276.0L502,1276.0" stroke="#7244A2" stroke-width="2.65" fill="none" stroke-linecap="round" stroke-linejoin="round" data-from="clock" data-to="sysid" data-kind="synthetic" marker-end="url(#arr7244A2)"/>
+<rect x="759" y="1238" width="225" height="76" rx="10" fill="#FFFFFF" stroke="#C2D6E2" stroke-width="1.65" data-node="lock"/>
+<text x="871.5" y="1272.0" font-size="18.7" font-weight="710" fill="#7244A2" text-anchor="middle" class="" data-max="213">冻结候选</text>
+<text x="871.5" y="1297.0" font-size="16.2" font-weight="505" fill="#425C73" text-anchor="middle" class="" data-max="214">锁定参数和样本来源</text>
+<path d="M727,1276.0L759,1276.0" stroke="#7244A2" stroke-width="2.65" fill="none" stroke-linecap="round" stroke-linejoin="round" data-from="sysid" data-to="lock" data-kind="synthetic" marker-end="url(#arr7244A2)"/>
+<rect x="1016" y="1238" width="225" height="76" rx="10" fill="#FFFFFF" stroke="#C2D6E2" stroke-width="1.65" data-node="blind"/>
+<text x="1128.5" y="1272.0" font-size="18.7" font-weight="710" fill="#7244A2" text-anchor="middle" class="" data-max="213">隔离评估</text>
+<text x="1128.5" y="1297.0" font-size="16.2" font-weight="505" fill="#425C73" text-anchor="middle" class="" data-max="214">一次性留出与防泄漏</text>
+<path d="M984,1276.0L1016,1276.0" stroke="#7244A2" stroke-width="2.65" fill="none" stroke-linecap="round" stroke-linejoin="round" data-from="lock" data-to="blind" data-kind="synthetic" marker-end="url(#arr7244A2)"/>
+<path d="M1266 1246v60" stroke="#CABBE4" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="1286" y="1268" font-size="18" font-weight="650" fill="#A14A0A" text-anchor="start" class="" data-max="0">尚未接入生产物理后端</text>
+<text x="1286" y="1296" font-size="16.5" font-weight="500" fill="#425C73" text-anchor="start" class="" data-max="0">实机安全验收需单独完成</text>
+</svg>

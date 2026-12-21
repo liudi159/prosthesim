@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>ProstheSim — A Real2Sim2Real Framework for Dexterous Prosthetic Hands</title>
+<meta name="description" content="ProstheSim 灵巧假肢研究。对照 Revo2 遥操与仿真，了解六通道标定、双任务数据生成与视觉语言动作模型的离线评估。">
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="replay.css">
+<script defer src="app.js"></script>
+<script defer src="stages.js"></script>
+<script defer src="replay.js"></script>
+</head>
+<body>
+<a class="skip" href="#demo">跳到演示</a>
+<header><div class="navrow">
+<a href="#demo" class="brand"><img width="29" height="29" src="assets/mark.svg" alt="">ProstheSim</a>
+<nav aria-label="站内章节"><a href="#demo" aria-current="location">演示</a><a href="#atlas">系统架构</a><a href="#alignment">真仿对齐</a><a href="#collection">数据收集</a><a href="#training">VLA 训练</a><a href="#evaluation">评估</a></nav>
+</div><div class="reader" aria-hidden="true"></div></header>
+<main>
+<section id="demo" class="hero">
+<div class="title">
+<div class="byline">
+<div class="overline">AGENTICSTAR <i></i> REVO2</div>
+<h1 lang="en">Prosthe<span>Sim</span></h1>
+<p class="subtitle" lang="en">A Real2Sim2Real Framework <span>for Dexterous Prosthetic Hands</span></p>
+<p class="lead">从真机遥操到仿真示范，再用真实录像检验假肢抓放策略。</p>
+</div>
+<img class="hand-study" alt="Revo2 右手与前臂接受腔的装配示意图" width="650" height="370" src="assets/signal.svg">
+</div>
+<div class="screen">
+<div class="toolbar"><div role="group" aria-label="选择任务" class="switch tasks">
+<button data-task="bulb" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17c0-3-4-4-4-9a7 7 0 1 1 14 0c0 5-4 6-4 9ZM9 20h6m-5 3h4"/></svg>灯泡入座</button>
+<button data-task="cup" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16l-3 15H7L4 6ZM3 3h18v3H3Z"/></svg>纸杯入盒</button></div>
+<span class="scope" id="pairing">手指同指令 · 腕轨单独求解</span></div>
+<figure class="cinema">
+<video id="film" controls playsinline muted preload="metadata" poster="assets/bulb.jpg" src="assets/bulb.mp4" width="1440" height="640" aria-label="灯泡入座，左侧真实遥操，右侧仿真" aria-describedby="compare">请使用下方链接打开完整视频。</video>
+<div class="badges" aria-hidden="true"><span>真机遥操 <small id="left-id">#4078</small></span><span>仿真 <small id="right-id">#000000</small></span></div>
+<span class="hold" hidden>实拍结束 · 末帧保持</span>
+<div class="transport" hidden>
+<button class="play" type="button" aria-label="播放" aria-controls="film">
+<svg class="starticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l13 8-13 8Z" fill="currentColor"/></svg>
+<svg class="pauseicon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5V19M16 5V19" stroke-width="4"/></svg></button>
+<span class="clock">00.00</span><input id="timeline" type="range" min="0" max="14.83" step="0.001" value="0" aria-label="视频进度" aria-controls="film"><span class="endtime">14.83 s</span>
+<button class="full" type="button" aria-label="全屏观看"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></button></div>
+</figure>
+<div class="filmline"><div id="cues" role="group" aria-label="按仿真画面跳转"><span>仿真定位</span><button>接近</button><button>提起</button><button>移至灯座</button><button>撤手</button></div>
+<a id="direct" target="_blank" rel="noopener" href="assets/bulb.mp4">单独打开视频 ↗</a></div>
+<p id="compare" aria-live="polite">左侧为真机遥操，右侧为 Cycles 仿真。两侧使用同一串六路手指目标。灯泡放稳后松手撤回，未执行旋拧。</p>
+<details id="demo-sources"><summary>视频来源与时间范围</summary>
+<p><a href="assets/bulb.mp4">灯泡 · 14.83 秒</a>　真机 #4078 的 337 行记录中有 309 行有效、28 行失跟。视频覆盖完整有效对照窗口，按原时间戳播放。32 次相机时间重复，画面和指令没有硬件同步证据。</p>
+<p><a href="assets/cup-reference.mp4">纸杯 · 10.20 秒</a>　左侧是真机 #3280 全部 188 帧，包含 19 行失跟，9.40 秒后保持末帧。右侧是参考 #85 生成的 K00_00504，共 204 帧。两段来自不同场景，杯中内容也不同。</p>
+<p>两组均保留原对照的帧时间，静音。右侧来自 Blender Cycles，画面经过展示裁切。定位按钮按仿真一侧选帧，只用于浏览动作阶段。</p></details>
+</div>
+</section>
+<section class="chapter fog" id="atlas"><div class="wrap atlas">
+<div class="intro"><div class="number">02　/　SYSTEM</div><h2>系统架构</h2><p>一条路径从相机恢复场景，另一条从遥操记录取得手指目标。两者在物理回放中汇合，合格轨迹渲染成训练样本。橙色虚线标出待验证连接。</p></div>
+<div class="switch modes" role="group" aria-label="选择系统图" data-picker>
+<button aria-controls="fig-architecture" aria-pressed="true">系统全景</button><button aria-controls="fig-twins" aria-pressed="false">仿真装配</button><button aria-controls="fig-harness" aria-pressed="false">策略与沙盒</button><button aria-controls="fig-alignment" aria-pressed="false">误差来源</button></div>
+<figure class="plate" id="fig-architecture">
+<div class="flow-tools"><span class="flow-note" aria-live="off">动作与画面分开进入仿真，在样本冻结前汇合。</span><button class="flow-control" type="button">演示流向</button></div>
+<div class="window"><div class="sheet"><picture class="zoomable"><source media="(max-width: 820px)" srcset="assets/architecture-narrow.svg"><img src="assets/architecture.svg" alt="实拍、六轴目标与反馈分别进入时钟配准和动力学回放。两档、两种实现通过后，以 Cycles 成像并冻结分区。两版各完成 30,000 步训练。纸杯选策与 v4 沙盒分别属于历史仿真和合成测试。" width="1600" height="1352"></picture></div></div><button class="more" aria-expanded="false">展开完整图解 ↓</button>
+<figcaption><span><b>图 01A</b>　按颜色区分历史记录、接口、合成测试和待验证连接。图中的读回残差实验与带载诊断分开统计。</span><a class="zoom" href="assets/architecture.svg" target="_blank" rel="noopener" aria-label="放大查看系统全景"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg>放大看图</a></figcaption>
+</figure><figure class="plate" hidden id="fig-twins">
+<div class="flow-tools"><span class="flow-note" aria-live="off">先看上方读回支路，再看手指、腕轨与资产如何汇入同一场景。</span><button class="flow-control" type="button">演示流向</button></div>
+<div class="window"><div class="sheet"><picture class="zoomable"><source media="(max-width: 820px)" srcset="assets/twins-narrow.svg"><img src="assets/twins.svg" alt="六路目标与物理资产汇入 MJCF 场景。实测和仿真读回只进误差诊断。四次回放按任务验收，合格状态通过视觉合成与动作两条支路汇入样本索引。" width="1600" height="1090"></picture></div></div><button class="more" aria-expanded="false">展开完整图解 ↓</button>
+<figcaption><span><b>图 01B</b>　灯泡复用六路目标，纸杯重定时并调整目标。比较电机响应时需要固定同一串指令。</span><a class="zoom" href="assets/twins.svg" target="_blank" rel="noopener" aria-label="放大查看仿真装配"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg>放大看图</a></figcaption>
+</figure><figure class="plate" hidden id="fig-harness">
+<div class="flow-tools"><span class="flow-note" aria-live="off">动效只演示历史选策试验，四行没有串成生产流程。</span><button class="flow-control" type="button">演示流向</button></div>
+<div class="window"><div class="sheet"><picture class="zoomable"><source media="(max-width: 820px)" srcset="assets/harness-narrow.svg"><img src="assets/harness.svg" alt="上游几何迭代、程序策略与 PPO 的离线对照、v4 合成辨识沙盒以及拟议真机回流分别陈列。策略确认组五个布局中三个通过，未建议切换。" width="1600" height="1090"></picture></div></div><button class="more" aria-expanded="false">展开完整图解 ↓</button>
+<figcaption><span><b>图 01C</b>　程序策略与残差 PPO 仅在历史纸杯试验中比较。隔离沙盒通过合成测试，尚未接入生产。</span><a class="zoom" href="assets/harness.svg" target="_blank" rel="noopener" aria-label="放大查看策略与沙盒"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg>放大看图</a></figcaption>
+</figure><figure class="plate" hidden id="fig-alignment" >
+<div class="flow-tools"><span class="flow-note" aria-live="off">灯泡单例 · 回放误差</span><button class="flow-control" type="button">演示流向</button></div>
+<div class="window"><div class="sheet"><picture class="zoomable"><source media="(max-width: 820px)" srcset="assets/alignment-narrow.svg"><img src="assets/alignment.svg" alt="灯泡 4078 与仿真 000000 的六路目标一致，释放反馈 MAE 为 3.966 刻度。训练分区内实拍与仿真的六路目标第 99 百分位仍有差距。" width="1360" height="1010"></picture></div></div><button class="more" aria-expanded="false">展开完整图解 ↓</button>
+<figcaption><span><b>图 01D</b>　单例取自灯泡 #4078 与 #000000。训练分区的目标分布另行统计。</span><a class="zoom" href="assets/alignment.svg" target="_blank" rel="noopener" aria-label="放大查看真仿误差"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg>放大看图</a></figcaption>
+</figure>
+</div></section>
+<section id="alignment" class="chapter"><div class="wrap">
+<div class="intro"><div class="number">03　/　REAL ↔ SIM</div><h2>真仿对齐</h2><p>先固定输入，检查手指读回和接触，再核对物体投影、材质与光照。只有空载拇指闭合在指定行程通过独立复测，带载仍需验证。</p></div>
+<div class="switch modes" role="group" aria-label="选择对齐维度" data-picker><button aria-controls="hand" aria-pressed="true">灵巧手</button><button aria-controls="vision" aria-pressed="false">相机</button><button aria-controls="objects" aria-pressed="false">资产与接触</button><button aria-controls="render12" aria-pressed="false">渲染选择</button></div>
+<article id="hand">
+<div class="research"><div class="lab-nav" data-picker role="group" aria-label="手部对齐实验"><button aria-controls="lab-calibration" aria-pressed="true"><span>01</span>空载标定</button><button aria-controls="lab-contact" aria-pressed="false"><span>02</span>带载接触</button><button aria-controls="lab-release" aria-pressed="false"><span>03</span>拇指松手</button><button aria-controls="lab-batch" aria-pressed="false"><span>04</span>批次复核</button></div></div>
+<div data-lab id="lab-calibration">
+<div class="duo intro10">
+<div class="story"><div class="kicker">01　Revo2 右手 · 标定路线</div>
+<h3>同一串指令，真机与仿真怎么比？</h3>
+<ol class="method">
+<li><b>先找准指腹，再换算指令</b><p>对照官方 URDF 修正拇指坐标链。把六路 SDK 位置目标映射到仿真的 6 个主动关节和 5 个联动关节，统一方向、限位和触点。</p></li>
+<li><b>把发送、运动和读回放在同一时间轴</b><p>用真实初态启动仿真，按发送时间输入指令，在真机读回时刻取仿真值。后续真实反馈只用于计算误差，辨识时关闭 PPO 补偿。</p></li>
+<li><b>空载逐轴拟合，冻结后再测</b><p>先找等效延迟，再拟合位置增益 kp 和速度反馈增益 kv。低速时 SDK 常报零速，改用走完中段行程的时间核对速度。</p></li>
+<li><b>带载逐段排查</b><p>固定手指目标和腕部参考，分别检查闭合、持握、松手。对照接触模型、受阻后的恢复过程和传感器读数，最后换一段遥操复测。</p></li>
+</ol></div>
+<figure class="plot hero10"><div class="kicker">空载 · 拇指屈伸 · 四次独立真机往返</div>
+<h3>闭合位置误差下降 <em>52.34%</em></h3>
+<p>四次闭合的位置均方根误差（RMSE），从 B 版的 <b>0.703</b> 降至 D 版的 <b>0.335</b> 个 SDK 刻度。</p>
+<div class="bench10" role="group" aria-label="不同版本的位置均方根误差和四次闭合最差的速度误差上界">
+<div class="metric10 meta10"><span>模型</span><span>RMSE</span><span>中段速度误差上界 · 最大值</span></div>
+<div class="metric10 vB"><span>B　基线</span><span>0.703</span><div aria-hidden="true"><i style="width:80.94%"></i></div><strong>12.14%</strong></div><div class="metric10 vC"><span>C　调时长</span><span>0.358</span><div aria-hidden="true"><i style="width:72.43%"></i></div><strong>10.87%</strong></div><div class="metric10 vD"><span>D　调参考</span><span>0.335</span><div aria-hidden="true"><i style="width:60.88%"></i></div><strong>9.13%</strong></div>
+<div class="metric10 limit10" aria-hidden="true"><div><span>10% 门槛</span></div></div>
+</div>
+<figcaption><b>闭合 4/4 通过，张开未通过。</b>其余五路固定，拇指在 322–354 间往返。D 版闭合速度误差上界为 8.90%–9.13%，张开为 10.41%–10.45%。这里只验收了指定行程的空载闭合。</figcaption>
+</figure>
+</div>
+<details id="geometry10"><summary>几何配准　10.64 mm 的偏差出在哪里？</summary>
+<p>右手 Revo2 Basic，SDK 2.0.2，固件 1.0.22.U。按拇指屈伸、拇指侧摆、食指、中指、无名指、小指排序。第二路控制对掌，腕部位姿单独输入。SDK 的 0–1000 刻度先按标称端点线性换算至 60°、89°、81°、81°、81°、81°，再转弧度并应用关节限位。端点来自配置，未逐指外测。</p>
+<p>在 415 个相同主动关节姿态下对照触点。单改拇指联动比例，触点移动中位数只有 0.159 mm。保留旧比例、改坐标链则移动 10.509 mm。由此定位到关节父子变换、原点和轴向。恢复官方触点与拇指 1∶1 联动后，在 1,841 个姿态下，两套数字模型的触点最大偏差从 <b>10.644 mm 降至不足 0.001 mm</b>。</p>
+<p>四指沿用工程联动比例 1.131、1.267、1.252、1.271。没有掌座坐标系下的独立实测指腹轨迹，以上数字只证明模型坐标一致。</p></details>
+<details id="timing10"><summary>时钟与六轴辨识　如何把通信时间和运动响应分开？</summary>
+<p>台架在同一单调时钟上记录发送起止、读请求与返回时刻。没有固件内部时钟，不能把传输、执行和反馈延迟唯一拆开。历史纸杯短窗另对照 0、16、32 ms 三种配准假设，主表用 32 ms。它与驱动延迟分开处理。</p>
+<p>按指令时长和限速生成关节参考斜坡。比较 0–60 ms 的延迟候选，用 MuJoCo 前向回放和有界最小二乘拟合位置、速度残差与正则项。驱动力矩按 <code>kp(q参考 − q) − kv·角速度</code> 计算并限幅。首轮记录了 279 条限时位置指令。逐轴冻结参数后，每轴另用 4 个新动作复测。</p>
+<div class="tablebox" tabindex="0"><table><caption>第一轮空载短行程 · 位置 RMSE 单位为 SDK 刻度，速度用归一化均方根误差</caption><thead><tr><th>通道</th><th>读回范围</th><th>延迟 ms</th><th>位置基线</th><th>拟合后</th><th>速度 NRMSE</th></tr></thead><tbody><tr><th scope="row">拇指屈伸</th><td>321–328</td><td>24</td><td>0.600</td><td>0.605</td><td>93.08%</td></tr><tr><th scope="row">拇指侧摆</th><td>392–400</td><td>60</td><td>0.809</td><td>0.769</td><td>96.53%</td></tr><tr><th scope="row">食指</th><td>42–48</td><td>8</td><td>0.616</td><td>0.616</td><td>89.12%</td></tr><tr><th scope="row">中指</th><td>35–41</td><td>24</td><td>0.665</td><td>0.655</td><td>91.87%</td></tr><tr><th scope="row">无名指</th><td>61–68</td><td>32</td><td>0.508</td><td>0.514</td><td>87.53%</td></tr><tr><th scope="row">小指</th><td>81–87</td><td>24</td><td>0.615</td><td>0.603</td><td>94.44%</td></tr></tbody></table></div>
+<p>六轴位置 RMSE 为 0.514–0.769 刻度，均低于 1.5 刻度门槛，部分轴略差于原模型。瞬时速度 NRMSE 为 87.53%–96.53%，六轴均未达到 10% 目标。随后单独拉长拇指行程，检验跨区间速度。两轮使用的速度指标不同。</p></details>
+<details id="dtrial10"><summary>从 B 到 D　低速读数常为零，如何判断两档速度都通过？</summary>
+<p>拇指屈伸从早期模型到 B，kp 由 7.455 调至 9.919，kv 由 0.12376 调至 0.09905，等效延迟由 24 降至 12 ms。C 尝试延长斜坡。D 沿用 B 的三项参数，仅在初态及步进匹配、连续第二次限时闭合起，平滑修正内部参考。修正项含线性趋势和两项谐波，6 刻度周期是经验拟合。</p>
+<p>开发时 4 条用于拟合、4 条用于选型。冻结模型和判据后，新采 4 次往返。每步 4 刻度，快档 1,150 ms，慢档 1,450 ms。中段约 88%–92% 的 SDK 速度读数为零，因此以跨越 20%–80% 行程的时间计算速度。</p>
+<div class="tablebox" tabindex="0"><table><caption>D 版闭合 · 速度为刻度/秒，位置 RMSE 为刻度，起动差为仿真减真机</caption><thead><tr><th>试次</th><th>真机速度</th><th>仿真速度</th><th>位置 RMSE</th><th>速度点误差</th><th>保守上界</th><th>起动差 ms</th></tr></thead><tbody><tr><th scope="row">慢档 1</th><td>2.726</td><td>2.669</td><td>0.338</td><td>2.11%</td><td>9.13%</td><td>+48.0</td></tr><tr><th scope="row">快档 1</th><td>3.437</td><td>3.364</td><td>0.334</td><td>2.13%</td><td>8.99%</td><td>+48.1</td></tr><tr><th scope="row">快档 2</th><td>3.437</td><td>3.363</td><td>0.334</td><td>2.13%</td><td>8.99%</td><td>+48.0</td></tr><tr><th scope="row">慢档 2</th><td>2.726</td><td>2.669</td><td>0.334</td><td>2.10%</td><td>8.90%</td><td>+47.8</td></tr></tbody></table></div>
+<p>把主机读请求区间和编码器 ±0.5 刻度传播到两个过阈时刻，取允许的最坏速度差。上界不表示统计置信区间。D 的速度点误差比 C 稍大，但四次上界都低于 10%，位置 RMSE 均不高于 C 且低于 0.36 刻度。仿真首次持续越过 1 刻度仍晚约 48 ms。另一个 322–346 的开发区间上界仍达 11.18% 和 11.85%。</p>
+</details>
+</div>
+<div data-lab id="lab-contact" hidden>
+<div class="section10" id="load10">
+<div class="kicker">02　带载 · 同目标回放</div><h3>握住后，误差来自电机还是接触？</h3>
+<p>纸杯 #85 松手前，拇指屈伸目标从 303 升到 542，读回却停在 287，对掌轴已经张开。为区分驱动滞后与外部受阻，比较各版仿真时固定六路位置目标和腕部参考，分别改变接触模型或驱动参数。</p>
+<div class="pair10">
+<figure><h4>纸杯　改变接触模型</h4>
+<p>保持质量、质心和惯量，比较刚体杯与 12 段弹性杯壁，并调整接触响应时间。</p>
+<div class="tablebox"><table><caption>初始持握 · 刚体 → 弹性与接触联合调整</caption><thead><tr><th>记录</th><th>拇指屈伸</th><th>食指</th></tr></thead><tbody><tr><th scope="row">#85</th><td>21.95 → <b>6.10</b></td><td>4.51 → <b>0.91</b></td></tr><tr><th scope="row">#1454</th><td>43.78 → <b>17.51</b></td><td>29.55 → <b>11.97</b></td></tr></tbody></table></div>
+<figcaption>只覆盖起抓和初持。两段均用于开发，未量测真实杯壁刚度和指腹接触力。</figcaption></figure>
+<figure><h4>灯泡　重新辨识带载响应</h4>
+<p>用 #4078 调整驱动、速度和读回时序，冻结首版参数后再回放 #4077。</p>
+<div class="tablebox"><table><caption>六路平均 · 带限力的 D → 首版辨识</caption><thead><tr><th>记录</th><th>持握</th><th>松手</th></tr></thead><tbody><tr><th scope="row">#4078 · 拟合</th><td>2.887 → <b>2.773</b></td><td>32.673 → <b>5.384</b></td></tr><tr><th scope="row">#4077 · 首次迁移</th><td>12.242 → <b>12.384</b></td><td>56.088 → <b>28.216</b></td></tr></tbody></table></div>
+<figcaption>#4077 松手误差减小，持握略差，四路任务复测均失败。后续用它排查掌座碰撞，已转入开发集。</figcaption></figure>
+</div>
+<p class="fine">两表均为相对实机遥操的反馈 MAE（SDK 刻度，越小越好），采用 MuJoCo 125 μs 回放。纸杯按指分列，灯泡按六路平均，不能直接横比。旧记录缺少完整速度指令、设备应答和真实腕姿。</p>
+<details id="transfer11"><summary>换一条灯泡遥操，参数还能用吗？</summary>
+<p>先在 #4078 拟合，冻结首版后复测 #4077。发现掌座碰撞问题后，将掌座拆成多个碰撞体并重新辨识，冻结为 S 版。此时 #4077 已参与调试，改用 #4076 和 #4075 验收。</p>
+<div class="tablebox" tabindex="0"><table><caption>相对 D 版的六路反馈 MAE 与物理任务分别计分。每列是四组回放中满足条件的次数。</caption>
+<thead><tr><th>记录与用途</th><th>全程<span>降低</span></th><th>持握<span>不增</span></th><th>松手<span>降低</span></th><th>物理<span>通过</span></th></tr></thead>
+<tbody><tr><th scope="row">#4078 <span>首版 · 拟合</span></th><td>4/4</td><td>4/4</td><td>4/4</td><td>4/4</td></tr><tr><th scope="row">#4077 <span>首版 · 留出</span></th><td>4/4</td><td>1/4</td><td>4/4</td><td>0/4</td></tr><tr><th scope="row">#4078 <span>S 版 · 拟合</span></th><td>4/4</td><td>4/4</td><td>4/4</td><td>4/4</td></tr><tr><th scope="row">#4076 <span>S 版 · 留出</span></th><td>0/4</td><td>0/4</td><td>0/4</td><td>0/4</td></tr><tr><th scope="row">#4075 <span>S 版 · 留出</span></th><td>4/4</td><td>0/4</td><td>4/4</td><td>0/4</td></tr></tbody></table></div>
+<p>每条遥操在 MuJoCo 和 Newton 的两档步长下各回放一次。四组共用同一条真机记录和同一类求解内核。S 版在两条留出记录上都未能持续夹持和抬升。</p>
+<p><strong>误差降低也可能没放稳。</strong>另用首版回放 #4075，四组都满足三项反馈指标，物理通过仍为 0/4。MuJoCo 250 μs 下，末秒最大倾角 4.302°、最大横向偏移 3.651 mm，均超过 4°、3.48 mm 的门槛。</p>
+</details>
+<details id="plan11"><summary>重规划后抓放成功，算独立验收吗？</summary>
+<p>后续实验另调带载驱动上限和腕部路径。#4079–4081 首次迁移均失败，随后针对各记录调整规划。标称条件下三个示例都完成了任务，但都已参与调试。</p>
+<div class="tablebox" tabindex="0"><table><caption>首次迁移 → 重新规划 · MuJoCo 125 μs · 反馈 MAE（SDK 刻度）</caption><thead><tr><th>记录</th><th>持握</th><th>松手</th></tr></thead><tbody><tr><th scope="row">#4079</th><td>77.84 → <b>30.47</b></td><td>50.26 → <b>29.63</b></td></tr><tr><th scope="row">#4080</th><td>2.27 → <b>1.81</b></td><td>10.48 → <b>7.27</b></td></tr><tr><th scope="row">#4081</th><td>12.92 → <b>14.96</b></td><td>34.18 → <b>18.36</b></td></tr></tbody></table></div>
+<p>#4081 松手误差下降，持握误差反而增加。这个实验说明可以改变执行路径来完成抓放。要检验同指令下的模型精度，仍需固定路径，再用未参与调参的实机记录。</p>
+</details>
+</div>
+<details id="trace10"><summary>看 #4078 松手曲线　六路均值降低，拇指也改善了吗？</summary>
+<div class="legend10"><span>真实遥操</span><span>仿真 · D 限力</span><span>仿真 · 首版辨识</span></div>
+<div class="pair10 charts10"><figure><h4>食指 <span>MAE　47.86 → 3.94</span></h4><svg viewBox="0 0 432 214" role="img" aria-label="食指松手反馈，首版辨识前后误差从 47.86 到 3.94 刻度"><path d="M44 171.0h368" stroke="#d9e3eb"/><text x="35" y="176.0" text-anchor="end">0</text><path d="M44 134.0h368" stroke="#d9e3eb"/><text x="35" y="139.0" text-anchor="end">100</text><path d="M44 97.0h368" stroke="#d9e3eb"/><text x="35" y="102.0" text-anchor="end">200</text><path d="M44 60.0h368" stroke="#d9e3eb"/><text x="35" y="65.0" text-anchor="end">300</text><path d="M44 23.0h368" stroke="#d9e3eb"/><text x="35" y="28.0" text-anchor="end">400</text><text x="44.0" y="196" text-anchor="middle">250</text><text x="140.8" y="196" text-anchor="middle">255</text><text x="237.7" y="196" text-anchor="middle">260</text><text x="334.5" y="196" text-anchor="middle">265</text><text x="412.0" y="196" text-anchor="middle">269</text><polyline points="44.0,42.2 63.3,42.0 82.8,41.9 102.2,41.7 121.4,42.0 140.8,42.3 160.1,42.5 179.5,42.4 199.0,41.1 218.3,39.6 237.7,37.6 257.1,36.5 276.2,51.7 295.6,71.3 315.2,91.2 334.5,111.1 353.9,131.0 373.3,151.0 392.6,166.2 412.0,168.2" stroke="#b3621d" stroke-dasharray="6 5" fill="none" stroke-width="2.7" stroke-linejoin="round"/><polyline points="44.0,42.6 63.3,42.6 82.8,42.6 102.2,42.6 121.4,42.6 140.8,42.6 160.1,42.6 179.5,42.6 199.0,42.6 218.3,43.0 237.7,53.3 257.1,73.3 276.2,102.2 295.6,131.8 315.2,158.4 334.5,168.4 353.9,168.4 373.3,168.4 392.6,168.4 412.0,168.4" stroke="#263d60"  fill="none" stroke-width="2.7" stroke-linejoin="round"/><circle cx="44.0" cy="42.6" r="3" fill="#263d60"/><circle cx="63.3" cy="42.6" r="3" fill="#263d60"/><circle cx="82.8" cy="42.6" r="3" fill="#263d60"/><circle cx="102.2" cy="42.6" r="3" fill="#263d60"/><circle cx="121.4" cy="42.6" r="3" fill="#263d60"/><circle cx="140.8" cy="42.6" r="3" fill="#263d60"/><circle cx="160.1" cy="42.6" r="3" fill="#263d60"/><circle cx="179.5" cy="42.6" r="3" fill="#263d60"/><circle cx="199.0" cy="42.6" r="3" fill="#263d60"/><circle cx="218.3" cy="43.0" r="3" fill="#263d60"/><circle cx="237.7" cy="53.3" r="3" fill="#263d60"/><circle cx="257.1" cy="73.3" r="3" fill="#263d60"/><circle cx="276.2" cy="102.2" r="3" fill="#263d60"/><circle cx="295.6" cy="131.8" r="3" fill="#263d60"/><circle cx="315.2" cy="158.4" r="3" fill="#263d60"/><circle cx="334.5" cy="168.4" r="3" fill="#263d60"/><circle cx="353.9" cy="168.4" r="3" fill="#263d60"/><circle cx="373.3" cy="168.4" r="3" fill="#263d60"/><circle cx="392.6" cy="168.4" r="3" fill="#263d60"/><circle cx="412.0" cy="168.4" r="3" fill="#263d60"/><polyline points="44.0,41.7 63.3,41.4 82.8,41.2 102.2,41.5 121.4,41.7 140.8,41.9 160.1,41.7 179.5,40.5 199.0,39.1 218.3,37.1 237.7,48.8 257.1,75.7 276.2,103.4 295.6,131.1 315.2,157.7 334.5,167.5 353.9,168.4 373.3,168.4 392.6,168.4 412.0,168.4" stroke="#008174"  fill="none" stroke-width="2.7" stroke-linejoin="round"/></svg></figure><figure><h4>拇指屈伸 <span>MAE　8.27 → 9.55</span></h4><svg viewBox="0 0 432 214" role="img" aria-label="拇指屈伸松手反馈，首版辨识前后误差从 8.27 到 9.55 刻度"><path d="M44 171.0h368" stroke="#d9e3eb"/><text x="35" y="176.0" text-anchor="end">150</text><path d="M44 134.0h368" stroke="#d9e3eb"/><text x="35" y="139.0" text-anchor="end">200</text><path d="M44 97.0h368" stroke="#d9e3eb"/><text x="35" y="102.0" text-anchor="end">250</text><path d="M44 60.0h368" stroke="#d9e3eb"/><text x="35" y="65.0" text-anchor="end">300</text><path d="M44 23.0h368" stroke="#d9e3eb"/><text x="35" y="28.0" text-anchor="end">350</text><text x="44.0" y="196" text-anchor="middle">250</text><text x="140.8" y="196" text-anchor="middle">255</text><text x="237.7" y="196" text-anchor="middle">260</text><text x="334.5" y="196" text-anchor="middle">265</text><text x="412.0" y="196" text-anchor="middle">269</text><polyline points="44.0,74.2 63.3,74.7 82.8,75.2 102.2,75.6 121.4,74.7 140.8,73.0 160.1,71.9 179.5,72.0 199.0,79.3 218.3,86.3 237.7,90.9 257.1,89.4 276.2,76.5 295.6,63.3 315.2,50.3 334.5,64.2 353.9,86.4 373.3,107.5 392.6,126.0 412.0,142.0" stroke="#b3621d" stroke-dasharray="6 5" fill="none" stroke-width="2.7" stroke-linejoin="round"/><polyline points="44.0,75.5 63.3,75.5 82.8,75.5 102.2,75.5 121.4,75.5 140.8,75.5 160.1,75.5 179.5,75.5 199.0,75.5 218.3,75.5 237.7,75.5 257.1,75.5 276.2,74.8 295.6,74.8 315.2,74.8 334.5,75.5 353.9,91.1 373.3,111.8 392.6,129.6 412.0,145.8" stroke="#263d60"  fill="none" stroke-width="2.7" stroke-linejoin="round"/><circle cx="44.0" cy="75.5" r="3" fill="#263d60"/><circle cx="63.3" cy="75.5" r="3" fill="#263d60"/><circle cx="82.8" cy="75.5" r="3" fill="#263d60"/><circle cx="102.2" cy="75.5" r="3" fill="#263d60"/><circle cx="121.4" cy="75.5" r="3" fill="#263d60"/><circle cx="140.8" cy="75.5" r="3" fill="#263d60"/><circle cx="160.1" cy="75.5" r="3" fill="#263d60"/><circle cx="179.5" cy="75.5" r="3" fill="#263d60"/><circle cx="199.0" cy="75.5" r="3" fill="#263d60"/><circle cx="218.3" cy="75.5" r="3" fill="#263d60"/><circle cx="237.7" cy="75.5" r="3" fill="#263d60"/><circle cx="257.1" cy="75.5" r="3" fill="#263d60"/><circle cx="276.2" cy="74.8" r="3" fill="#263d60"/><circle cx="295.6" cy="74.8" r="3" fill="#263d60"/><circle cx="315.2" cy="74.8" r="3" fill="#263d60"/><circle cx="334.5" cy="75.5" r="3" fill="#263d60"/><circle cx="353.9" cy="91.1" r="3" fill="#263d60"/><circle cx="373.3" cy="111.8" r="3" fill="#263d60"/><circle cx="392.6" cy="129.6" r="3" fill="#263d60"/><circle cx="412.0" cy="145.8" r="3" fill="#263d60"/><polyline points="44.0,76.2 63.3,77.1 82.8,77.8 102.2,76.5 121.4,75.3 140.8,74.3 160.1,74.7 179.5,81.6 199.0,86.5 218.3,87.9 237.7,81.8 257.1,68.6 276.2,55.6 295.6,43.0 315.2,45.2 334.5,68.3 353.9,90.5 373.3,111.2 392.6,128.9 412.0,144.5" stroke="#008174"  fill="none" stroke-width="2.7" stroke-linejoin="round"/></svg></figure></div>
+<p>横轴为原始帧号，按主机时间间隔排布。纵轴为 SDK 位置反馈，两图纵轴范围不同。取 #4078 第 250–269 帧，实点为真机采样，线段连接相邻读数。食指明显改善，但拇指屈伸误差略大。这是拟合窗口内的对照。</p></details>
+<details id="bench10"><summary>空载与轻触　同样的指令，能测到杯壁反作用力吗？</summary>
+<p>另一次台架实验在冻结局部候选后，以 395 → 400 → 393 → 400 做独立复测。空载分开驱动拇指两轴，再用独立支撑的空杯轻触指腹，只复测屈伸，全程没有夹起杯子。</p>
+<div class="tablebox" tabindex="0"><table><caption>同一组新指令 · D 版 → 局部候选 · 起动按首次移动 1 刻度计绝对时差</caption><thead><tr><th>复测条件</th><th>位置 RMSE（刻度）</th><th>起动误差（ms）</th></tr></thead>
+<tbody><tr><th>空载屈伸</th><td>0.636 → 0.434</td><td>47.9 → 56.0</td></tr><tr><th>空载侧摆</th><td>0.721 → 0.365</td><td>99.9 → 60.0</td></tr><tr><th>支撑空杯轻触</th><td>0.559 → 0.435</td><td>88.0 → 52.0</td></tr></tbody></table></div>
+<p>位置更接近，但三组起动差都超过 20 ms。空载与轻触两条真机屈伸曲线之间的 RMSE 只有 0.085 刻度。仿真间隙增加 0.1 mm 后两版均失去接触。没有参考力计，单凭编码器和归一化电流无法确定真实指腹力。</p></details>
+<details id="response8"><summary>灯泡 #4079 / #4081　为什么只调高 kp 无法修正松手前的误差？</summary>
+<p>第二次闭合时，仿真拇指驱动已经达到力矩上限。继续提高 kp，输出仍受限。另做的灯泡 V8 读数模型用模拟双指接触、历史指令和跟踪差估计编码器位置。它不修改目标、关节角或物体运动。</p>
+<div class="tablebox" tabindex="0"><table><caption>开发记录 · 四路回放均值 · 存档 → 读数 V6 → 读数 V8 · 拇指反馈 MAE（SDK 刻度）</caption><thead><tr><th>记录</th><th>持握</th><th>松手前</th><th>松手窗口</th></tr></thead><tbody><tr><th scope="row">#4079</th><td>163.81 → 28.38 → 7.00</td><td>147.13 → 28.38 → 7.00</td><td>134.90 → 22.21 → 4.98</td></tr><tr><th scope="row">#4081</th><td>75.20 → 29.60 → 6.95</td><td>50.10 → 29.66 → 7.00</td><td>82.55 → 30.74 → 3.96</td></tr></tbody></table></div>
+<p>把估计读数直接换成关节角会产生几何穿透。两条跨任务复测未触发修正，也没有未参与调试的新灯泡记录。该结果只说明开发集的读数估计改善，不能证明物理接触已对齐。</p></details>
+</div>
+<div data-lab id="lab-release" hidden>
+<div id="release12" class="run12">
+<div class="kicker">03　拇指松手 · V13 离线候选</div>
+<h3>拇指停顿或换向时，<span class="keep12">还要跟随上一条指令吗？</span></h3>
+<p>连续张开时，上一条目标能较好地预测拇指读数。遇到小步重启或换向，固定延后一行会拖慢预测。V13 加入食指的跟随情况，决定何时退出这项修正。</p>
+<div class="meter13"><div class="toggle12" role="group" aria-label="选择拇指误差指标"><button aria-pressed="true" data-meter="mae">位置</button><button aria-pressed="false" data-meter="velocity_mae">差分速度</button><button aria-pressed="false" data-meter="peak_gap">峰值差</button></div><span id="metric13" aria-live="polite">位置 MAE · SDK 刻度</span></div>
+<div class="pair10"><figure data-record13="4079"><div class="heading12"><h4>遥操 #4079</h4><strong>较 V12 降 10.7%</strong></div>
+    <div class="readout12 "><span>V8</span><i><s style="width:82.9792%"></s></i><b>4.979</b></div><div class="readout12 previous13"><span>V12</span><i><s style="width:78.7342%"></s></i><b>4.724</b></div><div class="readout12 new12"><span>V13</span><i><s style="width:70.328%"></s></i><b>4.220</b></div><figcaption>持握位置 MAE 保持 7.000 刻度。<br>相对 V8 变差的点从 3 个减至 0 个。</figcaption></figure><figure data-record13="4081"><div class="heading12"><h4>遥操 #4081</h4><strong>较 V12 降 4.0%</strong></div>
+    <div class="readout12 "><span>V8</span><i><s style="width:66.0306%"></s></i><b>3.962</b></div><div class="readout12 previous13"><span>V12</span><i><s style="width:48.6068%"></s></i><b>2.916</b></div><div class="readout12 new12"><span>V13</span><i><s style="width:46.6667%"></s></i><b>2.800</b></div><figcaption>持握位置 MAE 保持 6.949 刻度。<br>相对 V8 变差的点从 1 个减至 0 个。</figcaption></figure></div>
+<p class="fine">每条取 20 个松手采样点。比较 V8 基线、V12 短窗修正和 V13 选择性回退。仅改变反馈读数预测，持握与其余五路未变。两条均参与调试，独立实机验收仍缺样本。</p>
+<details id="method13"><summary>为什么原来有 4 个点变差？</summary>
+<p>#4079 在第 379–381 行小步重启，预测偏高。#4081 在第 342 行重新闭合，预测偏低。共同特征是食指指令连续两行比模拟读数低逾 1 刻度，拇指上一步变化小于 21 刻度，短窗修正与当前指令变化方向相反。这时退回 V8。另在食指已稳定、拇指小步张开后停顿时，按步幅限制贴近停顿目标。</p>
+<p>#4075–4078 的 18 个连续张开样本中，15 个读数等于上一目标减 1。另有 34 个停止样本，其中 21 个等于目标，13 个低 1 刻度。规则依赖模拟双指载荷、模拟读数与已发指令，不输入未来真机反馈。恢复后最多覆盖 9 行、少于 480 毫秒，仅在 40–56 毫秒采样间隔内有效。采样间隔不能解释为硬件延迟。</p>
+<p>每条录像按原生 MuJoCo 和 Newton SolverMuJoCo 各 125、250 微秒的四路历史回放等权统计，共享求解器家族。速度由相邻位置和主机时差计算。未重新求解物理或使用 PPO 补偿。</p></details>
+<details id="limit12"><summary>误差均值下降，为什么仍保留原模型？</summary>
+<p>#4079 预测峰值达 279.80 刻度/秒，高于真机差分峰值 270.54。若把停顿步幅上界从 16 改成 15，峰值绝对差会从 9.26 升至 38.21。#4081 的小步阈值从 21 改到 20 时，改善消失。两条的最大位置误差仍为 7.000、7.028 刻度。</p>
+<p>28 路存档回放中仅 8 路触发，对应两条录像。23 组纸杯对照缺少配对接触证据，不能据此验证迁移效果。#4079 未纳入 VLA 数据，#4081 属于 VLA 测试分区，但已用于对齐开发。读数变化不能说明 VLA 测试成绩或实际抓取成功率。依据为 summary13.json 与 results13.json。</p></details>
+</div>
+<details id="recovery10"><summary>纸杯短窗　怎样避免把正常滞后误判为受阻？</summary>
+<p>旧规则在 #1475 的目标从 281 跳至 295 时，把正常响应滞后当成撞壁，松手 MAE 从 11.06 升至 120.52。修正后先排除近期目标跳变，再用稳定目标和连续两帧正向电流判断可能受阻，释放后逐渐恢复跟随。该例回到 11.06。</p>
+<div class="tablebox"><table><caption>55 组短窗等权平均 · 纸杯驱动 V8 → V13 · 反馈 MAE，SDK 刻度</caption><thead><tr><th>通道</th><th>持握</th><th>松手</th></tr></thead><tbody><tr><th scope="row">拇指屈伸</th><td>4.10 → <b>2.92</b></td><td>13.85 → <b>5.93</b></td></tr><tr><th scope="row">食指</th><td>3.33 → <b>3.33</b></td><td>2.24 → <b>2.24</b></td></tr></tbody></table></div>
+<p>表中采用 32 ms 对时假设和 500 μs 电机步长。每段只给起点及此前共四帧位置和电流，以及随后到达的目标。此次为等效受阻回放，未求解完整杯体接触。曾退化的 15 组松手均值保持 4.80，另 25 个复核组没有触发新分支。</p>
+<p><strong>全体均值的改善来自 6 个调试组。</strong>固定起点下，6 组的拇指松手 MAE 从 77.46 降至 4.91，其余 49 组从 6.0556 变为 6.0559。其中 48 组持平，1 组增加 0.0135 刻度。55 组的改善中位数为 0。</p>
+<p>将起点前移，6 个调试组的 101 个有效窗口中，松手误差只从 50.94 降至 47.41。模型仍依赖起点。</p>
+<p>校正空载电机模型的重力设置后，分别用 MuJoCo 和 Newton 在 250、125 μs 下复查，六轴最大差小于 0.0035 刻度。两者共享底层物理模型，仍有迭代上限警告。这项比较只检验计算路径的一致性。</p></details>
+</div>
+<div data-lab id="lab-batch" hidden>
+<div class="section10" id="final10">
+<div class="kicker">04　最终批次 · 逐条复核</div>
+<h3>5,631 条仿真轨迹与各自遥操参考相差多少？</h3>
+<p>对每条轨迹，先按时间和六个通道计算平均绝对误差（MAE），再对同任务的轨迹等权平均。目标衡量发出的动作差异，反馈衡量手指编码器响应的差异。</p>
+<div class="tablebox"><table class="finaltable10"><caption>单位为 SDK 位置刻度（0–1000）。全程反馈与分段反馈分列。</caption><thead><tr><th>任务 · 仿真条数</th><th>全程目标</th><th>全程反馈</th><th>持握反馈</th><th>松手反馈</th></tr></thead><tbody><tr><th scope="row">纸杯 · 3,000</th><td data-col="全程目标">5.039</td><td data-col="全程反馈">3.570</td><td data-col="持握反馈">4.772</td><td data-col="松手反馈">8.302</td></tr><tr><th scope="row">灯泡 · 2,631</th><td data-col="全程目标">0.000</td><td data-col="全程反馈">1.967</td><td data-col="持握反馈">2.649</td><td data-col="松手反馈">4.136</td></tr></tbody></table></div>
+<div class="pair10 batch10">
+<figure><h4>纸杯 <small>#85 · 重定时与动作调整</small></h4>
+<table><thead><tr><th>通道</th><th>持握</th><th>松手</th></tr></thead><tbody><tr><th scope="row">拇指屈伸</th><td><span class="unit10"><s aria-hidden="true"><i style="width:69.994%"></i></s>8.40</span></td><td><span class="unit10"><s aria-hidden="true"><i style="width:42.700%"></i></s>5.12</span></td></tr><tr><th scope="row">拇指侧摆</th><td><span class="unit10"><s aria-hidden="true"><i style="width:11.185%"></i></s>1.34</span></td><td><span class="unit10"><s aria-hidden="true"><i style="width:68.003%"></i></s>8.16</span></td></tr><tr><th scope="row">食指</th><td><span class="unit10"><s aria-hidden="true"><i style="width:31.903%"></i></s>3.83</span></td><td><span class="unit10"><s aria-hidden="true"><i style="width:99.185%"></i></s>11.90</span></td></tr><tr><th scope="row">中指</th><td><span class="unit10"><s aria-hidden="true"><i style="width:28.838%"></i></s>3.46</span></td><td><span class="unit10"><s aria-hidden="true"><i style="width:79.395%"></i></s>9.53</span></td></tr><tr><th scope="row">无名指</th><td><span class="unit10"><s aria-hidden="true"><i style="width:77.462%"></i></s>9.30</span></td><td><span class="unit10"><s aria-hidden="true"><i style="width:65.154%"></i></s>7.82</span></td></tr><tr><th scope="row">小指</th><td><span class="unit10"><s aria-hidden="true"><i style="width:19.195%"></i></s>2.30</span></td><td><span class="unit10"><s aria-hidden="true"><i style="width:60.686%"></i></s>7.28</span></td></tr></tbody></table>
+<figcaption>食指松手误差最高。拇指屈伸的松手目标与原片相差约 187.5 刻度，训练预处理屏蔽了 66,000 个拇指动作标签。</figcaption></figure>
+<figure><h4>灯泡 <small>#4078 · 同目标，腕轨另求解</small></h4>
+<table><thead><tr><th>通道</th><th>持握</th><th>松手</th></tr></thead><tbody><tr><th scope="row">拇指屈伸</th><td><span class="unit10"><s aria-hidden="true"><i style="width:27.892%"></i></s>3.35</span></td><td><span class="unit10"><s aria-hidden="true"><i style="width:28.332%"></i></s>3.40</span></td></tr><tr><th scope="row">拇指侧摆</th><td><span class="unit10"><s aria-hidden="true"><i style="width:3.777%"></i></s>0.45</span></td><td><span class="unit10"><s aria-hidden="true"><i style="width:37.285%"></i></s>4.47</span></td></tr><tr><th scope="row">食指</th><td><span class="unit10"><s aria-hidden="true"><i style="width:18.375%"></i></s>2.21</span></td><td><span class="unit10"><s aria-hidden="true"><i style="width:44.458%"></i></s>5.34</span></td></tr><tr><th scope="row">中指</th><td><span class="unit10"><s aria-hidden="true"><i style="width:78.382%"></i></s>9.41</span></td><td><span class="unit10"><s aria-hidden="true"><i style="width:53.053%"></i></s>6.37</span></td></tr><tr><th scope="row">无名指</th><td><span class="unit10"><s aria-hidden="true"><i style="width:0.623%"></i></s>0.07</span></td><td><span class="unit10"><s aria-hidden="true"><i style="width:11.332%"></i></s>1.36</span></td></tr><tr><th scope="row">小指</th><td><span class="unit10"><s aria-hidden="true"><i style="width:3.409%"></i></s>0.41</span></td><td><span class="unit10"><s aria-hidden="true"><i style="width:32.356%"></i></s>3.88</span></td></tr></tbody></table>
+<figcaption>六路位置目标与参考一致，中指持握仍差 9.41 刻度。食指从持握的 2.21 增至松手的 5.34 刻度。</figcaption></figure>
+</div>
+<p class="fine">分指图共用 0–12 刻度，条越短越接近。两批分别复用各自的真机参考，动作窗口不同。5,631 是筛选后仿真轨迹数，不代表独立真机试次或真实成功率。</p>
+</div>
+<details id="sources10"><summary>复核口径　各分支实际用了什么参数和记录？</summary>
+<div class="tablebox" tabindex="0"><table><caption>拇指屈伸 · 仿真等效参数，不写回真机固件</caption><thead><tr><th>记录</th><th>kp</th><th>kv</th><th>时序与速度</th></tr></thead><tbody>
+<tr><th>空载 B / D</th><td>9.919</td><td>0.09905</td><td>等效延迟 12 ms，D 另加局部参考修正</td></tr>
+<tr><th>纸杯 D14 样例</th><td>9.919</td><td>0.09905</td><td>等效延迟 16 ms，速度倍率 0.70</td></tr>
+<tr><th>灯泡批次模型</th><td>12.042</td><td>0.06474</td><td>指令偏移 0 ms，反馈偏移 10 ms，限速 129.20°/s</td></tr>
+</tbody></table></div>
+<p>几何与空载依据 geometry.json、per_axis.csv 和 Phase 2 的 summary.csv、metrics.csv。另一次台架复测依据 sync_20261218 的 heldout.json 和 supported.json。带载对照来自 lift14 的 D6 原指令分支、纸杯 replay12.csv 的 V8 与 replay13.csv 的 V13（逐组核对 paired55.csv）、灯泡 validation.csv、acceptance.csv 与 frames.csv。重新规划另取 12 月 14 日支撑复核的 metrics.csv。读数分析来自 dev8.json。各分支的版本号分别计数。</p>
+<p>批次全程取 cup_alignment.csv、bulb.csv，分段均值取 cup.csv 和 bulb.csv。逐条核对 3,000 份 four.json 和 2,631 份灯泡回执的 SHA-256 后按通道汇总。纸杯取 cpu125，灯泡取 mj125 回执 now 的 hold 与 open。验收路径包含 MuJoCo 和 Newton 的 SolverMuJoCo，各用 125、250 μs 步长，二者共享求解内核。</p>
+<p>参数来源为冻结的 D 版、纸杯 K00_00504 的 drive.json 和灯泡 motor4078.json。误差表来自历史报告和逐条复算，未重新驱动设备。</p></details>
+</div>
+<div class="callout"><strong>目前通过的是指定空载闭合。</strong>带载还需新采一批未参与调参的跨日遥操，独立测量指腹轨迹、接触力与滑移，并同时检查持握、松手和物体最终状态。</div>
+</article>
+<article id="vision" hidden><div class="duo lab12" id="view12">
+<div class="story">
+<div class="kicker">02 A　真机 #4078 × 历史仿真 #299</div>
+<h3>灯泡中心的偏差，<span class="keep12">有多少来自随机摆位？</span></h3>
+<p>先固定物体轨迹，单独还原机位。灯座已对准，灯泡还差 4.88 像素。再做一次反事实投影，扣掉记录中的初始中心偏移，残差约 0.46 像素。</p>
+<div class="tablebox"><table><caption>保留随机摆位 · 随机机位 → 参考机位 · 像素</caption>
+<thead><tr><th>对象</th><th>平均距离</th><th>第 95 百分位</th></tr></thead><tbody><tr><th scope="row">灯座<small>36 帧</small></th><td>7.56 → <b>0.25</b></td><td>9.37 → 0.43</td></tr><tr><th scope="row">灯泡<small>15 帧</small></th><td>6.37 → <b>4.88</b></td><td>6.91 → 5.20</td></tr></tbody></table></div>
+<p class="fine">灯泡中心相对标称起点偏移 X +3.12、Y −9.52、Z −0.11 毫米。图中的扣除操作只用于诊断起抓前的静止段。没有改动物体轨迹或重渲染，也不能据此判断接触精度。</p>
+</div>
+<figure class="scope12" data-view="exported">
+<div class="top12"><b>机位</b><div class="toggle12" role="group" aria-label="切换相机投影"><button aria-pressed="true" data-pose="exported">随机机位</button><button aria-pressed="false" data-pose="reference">参考机位</button></div></div>
+<div class="top12"><b>灯泡中心</b><div class="toggle12" role="group" aria-label="仅在投影中扣除灯泡初始偏移"><button aria-pressed="true" data-object13="kept">保留扰动</button><button aria-pressed="false" data-object13="removed">扣除扰动</button></div></div>
+<svg viewBox="0 0 448 350" role="img" aria-label="相对视频检测中心的逐帧偏移，横向向右为正，纵向向下为正。数值见投影误差表。">
+<g class="grid12"><path d="M94 22V308 M81 35H367"/><path d="M120 22V308 M81 61H367"/><path d="M146 22V308 M81 87H367"/><path d="M172 22V308 M81 113H367"/><path d="M198 22V308 M81 139H367"/><path d="M224 22V308 M81 165H367"/><path d="M250 22V308 M81 191H367"/><path d="M276 22V308 M81 217H367"/><path d="M302 22V308 M81 243H367"/><path d="M328 22V308 M81 269H367"/><path d="M354 22V308 M81 295H367"/><text x="94" y="329">-10</text><text x="58" y="40">-10</text><text x="146" y="329">-6</text><text x="58" y="92">-6</text><text x="198" y="329">-2</text><text x="58" y="144">-2</text><text x="250" y="329">2</text><text x="58" y="196">2</text><text x="302" y="329">6</text><text x="58" y="248">6</text><text x="354" y="329">10</text><text x="58" y="300">10</text></g><path d="M81 165H367M224 22V308" class="axis12"/>
+<g class="grid12"><text x="224" y="329">0</text><text x="58" y="170">0</text><text x="396" y="170">Δx</text><text x="247" y="20">Δy</text></g>
+<g transform="translate(224,165)"><circle r="13" class="ring12"/><circle class="cloud12 sock12" style="--x:20.6px;--y:-89.9px;--du:4.2px;--dv:3.5px" r="3.2"/><circle class="cloud12 sock12" style="--x:15.2px;--y:-91.5px;--du:-1.1px;--dv:0.1px" r="3.2"/><circle class="cloud12 sock12" style="--x:12.7px;--y:-84.7px;--du:-1.8px;--dv:2.2px" r="3.2"/><circle class="cloud12 sock12" style="--x:14.6px;--y:-85.6px;--du:0.2px;--dv:1.0px" r="3.2"/><circle class="cloud12 sock12" style="--x:16.9px;--y:-87.0px;--du:2.0px;--dv:-0.1px" r="3.2"/><circle class="cloud12 sock12" style="--x:16.7px;--y:-87.5px;--du:2.6px;--dv:-1.5px" r="3.2"/><circle class="cloud12 sock12" style="--x:12.3px;--y:-89.5px;--du:-1.0px;--dv:-4.8px" r="3.2"/><circle class="cloud12 sock12" style="--x:11.1px;--y:-84.9px;--du:-3.2px;--dv:0.5px" r="3.2"/><circle class="cloud12 sock12" style="--x:9.7px;--y:-86.6px;--du:-4.6px;--dv:0.2px" r="3.2"/><circle class="cloud12 sock12" style="--x:11.2px;--y:-84.9px;--du:-3.0px;--dv:2.5px" r="3.2"/><circle class="cloud12 sock12" style="--x:16.8px;--y:-85.9px;--du:2.8px;--dv:1.5px" r="3.2"/><circle class="cloud12 sock12" style="--x:17.8px;--y:-86.9px;--du:3.0px;--dv:2.4px" r="3.2"/><circle class="cloud12 sock12" style="--x:14.9px;--y:-87.6px;--du:-0.4px;--dv:3.1px" r="3.2"/><circle class="cloud12 sock12" style="--x:16.5px;--y:-92.6px;--du:1.2px;--dv:-1.1px" r="3.2"/><circle class="cloud12 sock12" style="--x:16.6px;--y:-92.7px;--du:0.9px;--dv:-0.1px" r="3.2"/><circle class="cloud12 sock12" style="--x:14.2px;--y:-91.5px;--du:-2.0px;--dv:2.0px" r="3.2"/><circle class="cloud12 sock12" style="--x:13.9px;--y:-98.5px;--du:-2.0px;--dv:-4.4px" r="3.2"/><circle class="cloud12 sock12" style="--x:17.6px;--y:-93.1px;--du:0.5px;--dv:2.1px" r="3.2"/><circle class="cloud12 sock12" style="--x:20.4px;--y:-98.1px;--du:3.2px;--dv:-2.5px" r="3.2"/><circle class="cloud12 sock12" style="--x:13.7px;--y:-92.1px;--du:-3.7px;--dv:4.0px" r="3.2"/><circle class="cloud12 sock12" style="--x:13.8px;--y:-95.8px;--du:-4.0px;--dv:1.4px" r="3.2"/><circle class="cloud12 sock12" style="--x:17.2px;--y:-98.0px;--du:-0.7px;--dv:-0.7px" r="3.2"/><circle class="cloud12 sock12" style="--x:19.5px;--y:-95.1px;--du:1.6px;--dv:2.5px" r="3.2"/><circle class="cloud12 sock12" style="--x:16.4px;--y:-99.2px;--du:-1.7px;--dv:-1.4px" r="3.2"/><circle class="cloud12 sock12" style="--x:18.1px;--y:-96.0px;--du:-0.1px;--dv:2.0px" r="3.2"/><circle class="cloud12 sock12" style="--x:19.4px;--y:-100.7px;--du:1.0px;--dv:-2.5px" r="3.2"/><circle class="cloud12 sock12" style="--x:17.6px;--y:-98.2px;--du:-1.2px;--dv:-0.2px" r="3.2"/><circle class="cloud12 sock12" style="--x:20.2px;--y:-96.1px;--du:0.9px;--dv:1.8px" r="3.2"/><circle class="cloud12 sock12" style="--x:19.1px;--y:-97.4px;--du:-1.5px;--dv:1.3px" r="3.2"/><circle class="cloud12 sock12" style="--x:20.3px;--y:-98.3px;--du:-1.8px;--dv:3.2px" r="3.2"/><circle class="cloud12 sock12" style="--x:25.4px;--y:-112.9px;--du:-1.9px;--dv:-4.5px" r="3.2"/><circle class="cloud12 sock12" style="--x:31.2px;--y:-116.2px;--du:-1.3px;--dv:-3.3px" r="3.2"/><circle class="cloud12 sock12" style="--x:36.4px;--y:-113.3px;--du:1.5px;--dv:1.8px" r="3.2"/><circle class="cloud12 sock12" style="--x:36.3px;--y:-120.7px;--du:-0.1px;--dv:-3.9px" r="3.2"/><circle class="cloud12 sock12" style="--x:35.6px;--y:-123.7px;--du:-1.7px;--dv:-5.5px" r="3.2"/><circle class="cloud12 sock12" style="--x:39.0px;--y:-110.9px;--du:0.7px;--dv:8.0px" r="3.2"/><path class="cloud12 bulb12" style="--x:68.57px;--y:-64.88px;--du:35.42px;--dv:57.04px;--u13:43.03px;--v13:-122.62px;--ru13:11.01px;--rv13:-0.89px" d="M0 -4L4 0 0 4 -4 0Z"/><path class="cloud12 bulb12" style="--x:62.03px;--y:-60.13px;--du:29.27px;--dv:60.10px;--u13:35.71px;--v13:-117.78px;--ru13:4.09px;--rv13:2.26px" d="M0 -4L4 0 0 4 -4 0Z"/><path class="cloud12 bulb12" style="--x:59.99px;--y:-63.58px;--du:29.70px;--dv:52.33px;--u13:32.09px;--v13:-120.64px;--ru13:2.96px;--rv13:-4.94px" d="M0 -4L4 0 0 4 -4 0Z"/><path class="cloud12 bulb12" style="--x:63.26px;--y:-60.50px;--du:33.25px;--dv:55.19px;--u13:35.41px;--v13:-117.58px;--ru13:6.57px;--rv13:-2.09px" d="M0 -4L4 0 0 4 -4 0Z"/><path class="cloud12 bulb12" style="--x:66.11px;--y:-57.99px;--du:35.52px;--dv:57.95px;--u13:38.32px;--v13:-115.23px;--ru13:8.90px;--rv13:0.50px" d="M0 -4L4 0 0 4 -4 0Z"/><path class="cloud12 bulb12" style="--x:55.63px;--y:-60.73px;--du:25.93px;--dv:54.46px;--u13:27.31px;--v13:-117.81px;--ru13:-1.20px;--rv13:-2.82px" d="M0 -4L4 0 0 4 -4 0Z"/><path class="cloud12 bulb12" style="--x:58.43px;--y:-60.38px;--du:29.73px;--dv:53.61px;--u13:29.68px;--v13:-116.94px;--ru13:2.16px;--rv13:-3.15px" d="M0 -4L4 0 0 4 -4 0Z"/><path class="cloud12 bulb12" style="--x:55.45px;--y:-57.97px;--du:25.66px;--dv:56.36px;--u13:27.04px;--v13:-114.34px;--ru13:-1.58px;--rv13:-0.21px" d="M0 -4L4 0 0 4 -4 0Z"/><path class="cloud12 bulb12" style="--x:55.16px;--y:-56.41px;--du:24.61px;--dv:59.00px;--u13:27.34px;--v13:-113.14px;--ru13:-2.02px;--rv13:2.09px" d="M0 -4L4 0 0 4 -4 0Z"/><path class="cloud12 bulb12" style="--x:57.65px;--y:-54.06px;--du:26.75px;--dv:61.89px;--u13:30.08px;--v13:-111.06px;--ru13:0.37px;--rv13:4.73px" d="M0 -4L4 0 0 4 -4 0Z"/><path class="cloud12 bulb12" style="--x:53.63px;--y:-58.36px;--du:22.75px;--dv:57.53px;--u13:26.08px;--v13:-115.40px;--ru13:-3.61px;--rv13:0.33px" d="M0 -4L4 0 0 4 -4 0Z"/><path class="cloud12 bulb12" style="--x:54.67px;--y:-60.14px;--du:21.99px;--dv:57.44px;--u13:28.12px;--v13:-118.08px;--ru13:-3.36px;--rv13:-0.63px" d="M0 -4L4 0 0 4 -4 0Z"/><path class="cloud12 bulb12" style="--x:52.11px;--y:-53.99px;--du:18.28px;--dv:64.74px;--u13:26.26px;--v13:-112.54px;--ru13:-6.37px;--rv13:6.07px" d="M0 -4L4 0 0 4 -4 0Z"/><path class="cloud12 bulb12" style="--x:54.48px;--y:-62.54px;--du:20.05px;--dv:56.74px;--u13:29.04px;--v13:-121.49px;--ru13:-4.17px;--rv13:-2.30px" d="M0 -4L4 0 0 4 -4 0Z"/><path class="cloud12 bulb12" style="--x:44.26px;--y:-61.69px;--du:8.86px;--dv:58.39px;--u13:19.38px;--v13:-121.11px;--ru13:-14.80px;--rv13:-1.10px" d="M0 -4L4 0 0 4 -4 0Z"/><path d="M-7 0H7 M0 -7V7" stroke="#142b3f" stroke-width="1.6"/></g></svg>
+<div class="caption12" aria-live="polite"><span>灯座 <b id="sockDev">7.56</b></span><span>灯泡 <b id="bulbDev">6.37</b></span><small>均值 · px</small></div>
+<figcaption><b id="hint13">记录的训练机位与随机摆位。</b> 每点一帧，十字是视频检测中心，虚线圈半径 1 像素。</figcaption></figure></div>
+<details id="split12"><summary>哪些帧可以比较？相机时间重复时怎么处理？</summary>
+<p>历史 #299 采用 480 × 360 画面。比较的是仿真投影与图像检测中心的欧氏距离。灯座使用距桌面 15 毫米的代理点，灯泡用球罩中心。原始几何拟合每五帧留一帧。前 309 行中有 32 行重复上一相机时刻。与完整 337 行的拟合时刻核对，排除共享时刻并去重，再筛有效观测。</p>
+<p>灯泡只有第 0–89 帧留有检测中心，无法判断提起或松手后的偏差。相机、深度和检测都来自同一段录像，结果只反映这段录像内的几何一致性。没有独立位姿真值，也没有重新渲染。</p>
+<p>仅扣除摆位，误差反而从 6.37 增至 9.31 像素。两种扰动的投影方向可相互抵消。参考机位下，单独扣掉 XY 时均值为 0.458，P95 为 0.930 像素。再扣尺度引入的高度差，均值为 0.456，P95 微升至 0.937 像素。</p>
+<p>同一旧批次按清单顺序再取 5 个验证种子。两种扰动都扣除时，均值落在 0.4549–0.4554 像素，仍然共用 #4078 的同 15 个观测。不能当作 5 条独立实机验证。来源为 V13 的几何复核汇总 summary.json。</p>
+<p>另作位置对照，换用原标称轨迹的灯泡中心，同一参考机位和 15 帧的平均偏差为 0.48 像素。这条对照换了物体轨迹，不能计为 #299 的校正结果。</p>
+<p>将旧回放视频按 20 fps 直接换算成控制时钟，末尾可相差 617.3 毫秒。按原记录核对仿真步时刻与主机时刻，最大偏差 1.000 毫秒。后者不包含相机曝光或设备应答延迟。</p>
+<p>来源为旧版 rig.npz、scene_geometry.npz、样本 299 的相机扰动记录和 aligned-4078-299.csv。旧版有 224 行手指目标与真机不同。它与首页的同指令样本 #000000 分开统计。</p></details><div class="duo">
+<div class="story"><div class="kicker">02 B　手部轮廓 · 另一组历史实验</div><h3>画面对上了，手的轮廓也重合吗？</h3>
+<p>灯泡任务用深度和桌面平面统一坐标，按时刻插值相机位姿。将手部状态投影到画面，比较轮廓重叠率和 RGB 像素差。纸杯分支另用纸盒角点估计视角。</p>
+<div class="tablebox"><table><caption>#4078 内部留帧对照 · 历史 Metal 渲染</caption><thead><tr><th>版本</th><th>手部 IoU ↑</th><th>RGB MAE ↓</th></tr></thead>
+<tbody><tr><th>原始</th><td>0.467</td><td>62.46</td></tr><tr><th>调整外观</th><td>0.578</td><td>54.61</td></tr><tr><th>再对齐相机时刻</th><td>0.622</td><td>53.39</td></tr></tbody></table></div>
+<p class="fine">同一录像中 98 帧拟合，62 帧留出。按相机时刻取最近的 2 ms 采样状态。IoU 越高越好，RGB 误差按手区的 8 位像素计算。结果不能外推到新场景或整批 Cycles 渲染。</p></div>
+<figure class="reveal"><div id="wipe" style="--cut:48%">
+<img src="assets/bulb.jpg" width="1440" height="640" alt="灯泡抓握时的真机与仿真对照，拖动可改变分界线">
+<div><img src="assets/bulb.jpg" width="1440" height="640" alt=""></div>
+<span>真机</span><span>Cycles</span><i aria-hidden="true">↔</i>
+<input type="range" min="0" max="100" value="48" aria-label="真机画面所占百分比"></div>
+<figcaption>拖动分界线对比首屏灯泡视频约 7.97 秒的画面。仿真把三维前景和阴影叠加到配准后的背景上。这里仅作视觉对照，表格另取自历史实验。</figcaption></figure>
+</div>
+</article>
+<article id="objects" hidden><div class="duo objects">
+<div><div class="kicker">03 A &nbsp; 空纸杯 · K00_00504</div><h3>单独检查杯壁变形</h3>
+<div class="frames"><img src="assets/cup-stages.jpg" width="1856" height="348" alt="仿真纸杯从桌面移至纸盒的四个动作阶段"></div>
+<p>该样本的杯口直径 70.65 mm、高 71.75 mm、质量 4.19 g。用 12 段柔性结构近似杯壁。杯高与口径等比缩放，纸张面密度不变时，质量按尺度平方、惯量按四次方更新。</p>
+<p>MuJoCo 两档步长下，杯沿对侧距离最多缩短约 5.05 mm。该指标只筛查仿真形变，缺少实物压力与位移曲线。</p></div>
+<div><div class="kicker">03 B &nbsp; 灯泡 · #4078</div><h3>把外观与接触面分开</h3>
+<div class="frames"><img src="assets/bulb-stages.jpg" width="1856" height="348" alt="仿真灯泡从桌面抓取到放入灯座的四个动作阶段"></div>
+<p>从 72 个可用轮廓估出灯罩直径 43.72 mm，补偿边缘后采用 44.80 mm。球罩、颈部、螺纹包络和触点独立建模，灯座有底面和 24 段内壁。</p>
+<p>按壳厚、有效密度和内部件估得基准质量 21.81 g。首屏样本随机化后约 44.94 mm、21.58 g，均为模型值，未经实物称量。</p></div></div>
+<p class="fine">上图均为 Cycles 仿真阶段帧。视觉网格负责外观，碰撞体决定接触位置。质量、惯量和摩擦的可信度仍需要独立测量。</p></article>
+<article id="render12" hidden><div class="routeintro12"><div class="kicker">04　渲染选择 · 第 14 阶段</div>
+<h3>同一条物理轨迹，如何选择渲染方式？</h3>
+<p>冻结的 5,631 条视频均来自 Blender Cycles。下方仅演示选择规则，切换条件不会实际调用渲染器。</p></div>
+<div class="router12">
+<div class="prefs12">
+<div class="num12">01　选择用途</div>
+<div class="aim12" role="group" aria-label="试选渲染方式">
+<button data-want="shared" aria-pressed="true">共享 USD 场景</button>
+<button data-want="relight" aria-pressed="false">随机化光照</button>
+<button data-want="interactive" aria-pressed="false">快速预览</button>
+<button data-want="external" aria-pressed="false">分层预览</button>
+<button data-want="preserve" aria-pressed="false">保留基线</button>
+</div>
+<div class="num12">02　假设条件</div>
+<label><input type="checkbox" id="rtx12" checked>Omniverse RTX 可用</label>
+<label><input type="checkbox" id="field12" checked>已有配准的 3DGS 背景</label>
+</div>
+<div class="routecanvas12" aria-live="polite" aria-atomic="true">
+<div class="num12">03　Agent 选择 <span>规则预览</span></div>
+<h4 id="engine12">Omniverse RTX</h4>
+<div class="nodes12">
+<div class="src12">
+<div><i class="box12"></i>手与物体 Mesh</div>
+<div id="inputs12"><i class="dust12"></i><span>静态 3DGS</span></div>
+</div>
+<svg viewBox="0 0 50 100" preserveAspectRatio="none" aria-hidden="true"><path d="M1 25H15Q24 25 24 34V66Q24 75 15 75H1 M24 50H46 M39 43L46 50 39 57"/></svg>
+<div class="fusion12" id="compose12">共享 USD<br>原生混合</div>
+</div>
+<p id="why12">交互物体保留网格，静态背景以高斯场放进同一场景。首帧需要验证高斯场确实出现在画面中。</p>
+</div></div>
+<p class="fine">这里假设已具备可用的 Cycles、网格场景和外部分层工具。原生混合另需支持 Particle Fields 的 Kit。选择结果来自本地规则，未探测服务器。缺少必需条件时停止，换视角不增加独立轨迹数。</p>
+<details id="color12"><summary>旧版 #299 的灯泡材质调过之后，外观差多少？</summary><p>在同一段 #4078 录像中，按灯泡中心各取 13 × 13 像素，计算 RGB 通道中位数的加权亮度。第 10–89 帧的亮度 MAE 依次为 EGL 53.11、初版 RTX 20.75、调整球罩漫反射色后的 RTX 6.72，取值范围 0–255。数据来自 comparison.json。</p>
+<p>第 0–9 帧用于调色，其余帧在旧试验中已查看。背景也经过配准合成。亮度改善不能单独归因于渲染器，也不能证明抓持接触更准确。</p></details>
+<details id="render11"><summary>渲染对照　哪批用了 Cycles，哪批试过 Omniverse RTX？</summary>
+<p><strong>两批成片都用 Blender Cycles。</strong>纸杯 3,000 条使用 12 采样，灯泡 2,631 条使用 OptiX、16 采样。RTX PRO 6000 是显卡型号。旧版灯泡 #299 单独用 Isaac Sim 的 Omniverse RTX 回放过，只换画面，不新增物理轨迹。</p>
+<div class="tablebox" tabindex="0"><table><caption>历史渲染对照 · 25 帧同一静态掩膜的 PSNR 中位数（dB，越高越好）</caption>
+<thead><tr><th>渲染器</th><th>纯网格</th><th>网格 + 3DGS</th><th>原生 3DGS</th></tr></thead>
+<tbody><tr><th scope="row">Cycles</th><td>18.14</td><td>29.11</td><td>—</td></tr><tr><th scope="row">RTX</th><td>20.06</td><td>29.09</td><td>23.76</td></tr></tbody></table></div>
+<p>分层合成时，交互物体保留网格，静态背景采用三维高斯泼溅（3DGS）。原生 3DGS 则把网格和高斯放在同一 USD 场景。两种分层合成只差约 0.015 dB，按该实验的 0.1 dB 容差选了 Cycles。留出的 RGB 帧未参与高斯拟合，但共享相机与深度估计，分数不能证明手部运动或接触更准确。</p>
+<p>参考 <a href="https://arxiv.org/html/2611.31098v2" target="_blank" rel="noopener">Real2Worlds2Real §3.2.3 ↗</a> 的混合渲染方案。新增的 Agent 选择接口仅在本地开发，还未在目标 GPU 上运行或部署。对照数据来自 render_choice.json。</p>
+</details></article>
+</div></section>
+<section class="chapter dark" id="collection"><div class="wrap">
+<div class="intro"><div class="number">04　/　DATA COLLECTION</div><h2>数据收集与域随机化</h2><p>纸杯以 #85 为参考，灯泡以 #4078 为参考。每个任务固定手部模型，改变物体和环境后重新求解。一次物理运动只计一条轨迹。</p></div>
+<div class="ledger">
+<div class="count"><span>冻结的双任务仿真轨迹</span><strong>5,631<em> 条</em></strong><p>共 1,424,979 帧仿真观测</p></div>
+<div class="batch"><div><span>空纸杯</span><b>3,000 <i>/ 3,000</i></b></div><div class="rail"><i></i></div>
+<div><span>灯泡</span><b>2,631 <i>/ 3,000</i></b></div><div class="rail"><i style="width:87.7%"></i></div>
+<p>共生产 6,000 条。训练清单先冻结，后续 369 条灯泡未纳入这版训练。</p></div></div>
+<ol class="steps">
+<li><b>改变物理条件</b><p>同步更新尺寸、质量、惯量与碰撞体，按新位置求解腕部轨迹。</p></li>
+<li><b>四路回放筛选</b><p>MuJoCo 与 Newton SolverMuJoCo 各跑 125 / 250 μs，检查任务事件。</p></li>
+<li><b>生成画面</b><p>采用通过复核的 MuJoCo 125 μs 状态，变化灯光与相机，用 Cycles 出图。</p></li>
+<li><b>核验再分组</b><p>按物理轨迹、腕轨、视频分别去重。仅改变光照或视角不增加轨迹数。</p></li></ol>
+<details><summary>随机化范围与任务验收标准</summary><div class="tablebox"><table class="domains"><caption>两类任务如何变化</caption><thead><tr><th>变化项</th><th>纸杯 · 入库范围</th><th>灯泡 · 候选范围</th></tr></thead>
+<tbody><tr><th>尺寸与质量</th><td>杯口 70.65–74.87 mm，杯高 71.75–76.04 mm，质量 4.19–4.71 g</td><td>基准尺度 ±1.05%，同步更新质量、质心、惯量和四个碰撞体</td></tr>
+<tr><th>起始姿态</th><td>X ±37 mm，Y ±26 mm，偏航约 ±4°</td><td>X ±25 mm，Y ±21 mm，偏航 ±6°，失败后可收窄</td></tr>
+<tr><th>光照与背景</th><td>主光 0.76–1.26 倍，方向 ±32°，曝光 −0.08 至 +0.26 EV</td><td>灯光与颜色、相机、桌布及 0–3 个仅参与成像的干扰物</td></tr>
+<tr><th>任务验收</th><td>排查松手回碰，落入盒内直立稳定至少 0.5 秒</td><td>核对灯座中心偏差，松手前底座支撑至少 40 ms</td></tr></tbody></table></div>
+</details>
+<details id="splits13"><summary>训练、验证与测试怎样划分？</summary>
+<div class="tablebox"><table><thead><tr><th>来源</th><th>训练</th><th>验证</th><th>测试</th><th>六路指令种数</th></tr></thead><tbody>
+<tr><th>纸杯 · 尺寸分组</th><td>2,400</td><td>300</td><td>300</td><td>2,352</td></tr>
+<tr><th>灯泡 · X 偏移分组</th><td>2,106</td><td>263</td><td>262</td><td>1</td></tr>
+<tr><th>合计</th><td>4,506</td><td>563</td><td>562</td><td>按任务统计</td></tr></tbody></table></div>
+<p>纸杯按 30 个尺寸组分成 24 / 3 / 3 组。测试与训练的指令摘要没有重复，但控制器开发阶段见过全部杯型。灯泡按起始 X 偏移的 15 和 20 mm 分界，262 条测试全都复用训练中的 #4078 手指目标，只能考察新条件下的表现。</p>
+<p>另有 77 条真实片段。按训练 / 验证 / 测试顺序，纸杯为 63 / 3 / 5，灯泡为 4 / 1 / 1。#85 仅截取起抓与初抬。#4075–4078 进混合训练，#4080、#4081 分别留作 VLA 验证和测试。#4079 未纳入。VLA 分区与手部参数开发分开记录，#4081 已用于读数调试。</p>
+<p>清单日期为 2026-12-20。纸杯每条 204 帧，20 Hz。灯泡每条 309 行，按变帧率时间戳索引。共 22,524 路回放，两种实现共享求解体系。只保留通过筛选的样本，无法由此反推总尝试成功率。</p></details>
+</div></section>
+<section class="chapter" id="training"><div class="wrap">
+<div class="intro"><div class="number">05　/　VISION · LANGUAGE · ACTION</div><h2>VLA 训练架构</h2><p>π₀.₅ 读取任务指令、当前图像和最多三帧历史图像，判断所处阶段，预测未来 16 步的手指目标。手腕位姿由外部提供。</p></div>
+<figure class="plate" id="fig-vla" >
+<div class="flow-tools"><span class="flow-note" aria-live="off">推理代码示意 · 非设备运行</span><button class="flow-control" type="button">演示流向</button></div>
+<div class="window"><div class="sheet"><picture class="zoomable"><source media="(max-width: 820px)" srcset="assets/vla-narrow.svg"><img src="assets/vla.svg" alt="头戴 RGB 与任务文本进入两次计算。阶段头选择提示文本，另一路复用当前和历史视觉特征。动作专家生成 16 步六路位置，客户端只取第一步。" width="1360" height="856"></picture></div></div><button class="more" aria-expanded="false">展开完整图解 ↓</button>
+<figcaption><span><b>图 02</b>　按模型与客户端代码绘制。青色首列为客户端选取的时刻，深色底栏说明训练监督。</span><a class="zoom" href="assets/vla.svg" target="_blank" rel="noopener" aria-label="放大查看VLA 架构"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg>放大看图</a></figcaption>
+</figure>
+<div class="recipes">
+<div><span>A &nbsp;/&nbsp; SIM ONLY</span><h3>纯仿真微调</h3><p>4,506 条训练轨迹。每批取 8 条仿真纸杯和 8 条仿真灯泡。</p></div>
+<div><span>B &nbsp;/&nbsp; CO-TRAIN</span><h3>混合真实遥操</h3><p>4,506 条仿真轨迹与 67 段真实遥操，共 4,573 条。每批取仿真纸杯 6 条、灯泡 7 条，再加实拍纸杯 2 条、灯泡 1 条。</p></div></div>
+<details class="history-index"><summary>样本时钟复核　回看两秒为何多退一帧？</summary><div id="clock13">
+<div class="kicker">时间对齐　/　训练样本离线复核</div>
+<h3>向前取两秒，为什么会多退一帧？</h3>
+<p>固定 20 Hz 的纸杯样本，第 43 帧在 2.15 秒。向前取两秒应命中第 3 帧，但浮点相减让截止时间略早于 0.15 秒，原逻辑取到了第 2 帧。</p>
+<figure class="line13">
+<div class="top12"><b>当前帧 43 · 20 Hz</b><div class="toggle12" role="group" aria-label="切换回看时间"><button data-age13="40" aria-pressed="true">2 秒</button><button data-age13="20" aria-pressed="false">1 秒</button><button data-age13="10" aria-pressed="false">0.5 秒</button></div></div>
+<div class="ticks13" aria-hidden="true"><i data-tick="0"></i><i data-tick="1"></i><i data-tick="2"></i><i data-tick="3"></i><i data-tick="4"></i><i data-tick="5"></i><i data-tick="6"></i><i data-tick="7"></i><i data-tick="8"></i><i data-tick="9"></i><i data-tick="10"></i><i data-tick="11"></i><i data-tick="12"></i><i data-tick="13"></i><i data-tick="14"></i><i data-tick="15"></i><i data-tick="16"></i><i data-tick="17"></i><i data-tick="18"></i><i data-tick="19"></i><i data-tick="20"></i><i data-tick="21"></i><i data-tick="22"></i><i data-tick="23"></i><i data-tick="24"></i><i data-tick="25"></i><i data-tick="26"></i><i data-tick="27"></i><i data-tick="28"></i><i data-tick="29"></i><i data-tick="30"></i><i data-tick="31"></i><i data-tick="32"></i><i data-tick="33"></i><i data-tick="34"></i><i data-tick="35"></i><i data-tick="36"></i><i data-tick="37"></i><i data-tick="38"></i><i data-tick="39"></i><i data-tick="40"></i><i data-tick="41"></i><i data-tick="42"></i><i data-tick="43"></i></div>
+<div class="legend13" aria-live="polite"><span>原索引 <b id="past13">2</b></span><span>按帧取值 <b id="exact13">3</b></span><span>差 <b>50</b> ms</span></div>
+<figcaption>每条竖线为一帧。仅当来源声明为固定帧率且时间戳逐行吻合，才用整数帧计算。</figcaption></figure>
+<details id="qa13"><summary>5 条训练样本中，实际改动了哪些索引？</summary>
+<div class="tablebox"><table><caption>离线候选 · 历史画面选择 · 只查训练分区</caption><thead><tr><th>样本</th><th>有效历史位置</th><th>改动数</th></tr></thead><tbody><tr><th>仿真杯 K00_00504</th><td>542</td><td>23</td></tr><tr><th>仿真杯 K29_06716</th><td>542</td><td>23</td></tr><tr><th>仿真灯 #000000</th><td>853</td><td>0</td></tr><tr><th>真机杯 #85</th><td>124</td><td>0</td></tr><tr><th>真机灯 #4078</th><td>761</td><td>0</td></tr></tbody></table></div>
+<p>两条仿真纸杯各有 10 个当前帧受影响。2 秒、1 秒、0.5 秒三个历史位置分别修正 10、8、5 次。没有改变动作目标、监督掩码或视频；结果只覆盖抽查样本。改动尚未进入训练。</p>
+<p>真机与灯泡仿真继续用主机时间，拒绝跨越失跟与时间断点。取连续 16 步动作时，首尾有 15 个间隔。纸杯仿真跨度为 750 毫秒，其余三条的中位跨度约 720 毫秒。视频播放时间不能替代控制时钟。依据为 prepare_data.py、quality_1031.py、subtask_data.py 和冻结数值表。</p></details></div>
+</details>
+<details><summary>历史取帧、动作标签与推理接口</summary>
+<figure class="history"><img width="1376" height="258" src="assets/history.jpg" alt="灯泡仿真抓取的三帧历史和当前画面"><div><span>−2.016 s</span><span>−1.008 s</span><span>−0.528 s</span><span>当前 t</span></div><figcaption>灯泡仿真取帧示例。只向过去查找，若比目标时刻早超过 0.3 秒则该历史位置留空。</figcaption></figure>
+<p>用轨迹 ID 关联 MP4、数值 NPZ 和 episodes.jsonl。实拍共 77 段，其中 67 段在训练分区，含 63 段纸杯起抓与初抬、4 段灯泡。剔除失跟行，重复图像不作预测锚点。图像等比补边到 224 × 224，动作取 t 至 t+15，遇到超过 150 ms 的时间断点截断监督。</p>
+<p>冻结 SigLIP，基于 pi05_base 以 LoRA 微调 PaliGemma 2B 和 Gemma 300M 动作专家。训练用条件流匹配，按时间步和通道屏蔽无效动作。推理先分类，最高阶段概率低于 0.65 时使用整句任务描述。输出的 16 × 32 动作块只取前六维反归一化，客户端使用首步。18 维遥测只用于校验与日志。</p>
+</details>
+<details><summary>训练记录与版本范围</summary><p>两版各完成 30,000 步训练，最终保存点均为 29999。2026-12-21 03:48（UTC+8）完成离线测试。下文仅报告真实遥操录像上的预测误差，不含实机闭环测试。</p></details>
+</div></section>
+<section class="chapter" id="evaluation"><div class="wrap" id="replay">
+<div class="intro"><div class="number">06　/　OFFLINE EVALUATION</div><h2>真实录像上的策略回放</h2><p>在同一批录像上，比较纯仿真训练与混合训练的首步指令。误差越小，预测越接近遥操记录。这项测试没有驱动假肢。</p></div>
+<div class="outcomes">
+<div class="outkey"><b>六通道首步 RMSE</b><span>条形范围 0–200 SDK 刻度 · 越低越好</span></div>
+<div class="outplots">
+<figure><figcaption><b>纸杯入盒</b><span>5 段 · 1,146 个计分帧</span></figcaption><div class="scoreRow"><span>纯仿真</span><i><s style="width:60.63%"></s></i><b>121.26</b></div><div class="scoreRow"><span>混合</span><i><s style="width:51.02%"></s></i><b>102.04</b></div></figure><figure><figcaption><b>灯泡入座</b><span>1 段 · 384 个计分帧</span></figcaption><div class="scoreRow"><span>纯仿真</span><i><s style="width:92.665%"></s></i><b>185.33</b></div><div class="scoreRow"><span>混合</span><i><s style="width:91.18%"></s></i><b>182.36</b></div></figure></div>
+<p>纸杯的五段录像合并计算。灯泡仅有 #4081 一段，曾用于手部对齐调试。两组均不能推断实机成功率。</p>
+</div>
+<div class="replay-head"><h3>逐帧查看预测</h3>
+<div class="clip-pick">
+<div role="group" aria-label="回放任务" class="clip-tabs"><button type="button" data-replay="cup" aria-pressed="true">纸杯入盒</button><button type="button" data-replay="bulb" aria-pressed="false">灯泡入座</button></div>
+<select id="episode" aria-label="选择遥操录像"><option value="76">#000076</option><option value="41">#000041</option><option value="110">#000110</option><option value="151">#000151</option><option value="189">#000189</option><option value="4081">#004081</option></select>
+<a id="download-clip" href="assets/replay-76.mp4" download title="下载当前对比视频（1080p）" aria-label="下载当前对比视频（1080p）"><svg aria-hidden="true" class="iDownload" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg><span>MP4</span></a>
+</div></div>
+<div id="comparison-player">
+<div class="clip-window">
+<video id="clip" width="1920" height="1080" muted playsinline controls preload="metadata" poster="assets/poster-76.jpg" src="assets/replay-76.mp4" aria-label="纸杯 #76 遥操录像及两版预测" aria-describedby="phase-description">当前浏览器无法播放，请下载 MP4。</video>
+</div>
+<div class="clip-controls" hidden>
+<button id="clip-play" type="button" title="播放" aria-label="播放" aria-controls="clip"><svg aria-hidden="true" class="iPlay" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg><svg aria-hidden="true" class="iPause" viewBox="0 0 24 24"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></svg><svg aria-hidden="true" class="iRotateCcw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></button>
+<button type="button" id="clip-prev" title="上一帧" aria-label="上一帧"><svg aria-hidden="true" class="iSkipBack" viewBox="0 0 24 24"><path d="M17.971 4.285A2 2 0 0 1 21 6v12a2 2 0 0 1-3.029 1.715l-9.997-5.998a2 2 0 0 1-.003-3.432z"/><path d="M3 20V4"/></svg></button>
+<button type="button" id="clip-next" title="下一帧" aria-label="下一帧"><svg aria-hidden="true" class="iSkipForward" viewBox="0 0 24 24"><path d="M21 4v16"/><path d="M6.029 4.285A2 2 0 0 0 3 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z"/></svg></button>
+<output id="clip-time" aria-live="off">10.15 / 13.25 s</output>
+<input type="range" aria-label="回放时间轴" id="clip-seek" min="0" max="264" step="1" value="203">
+<select id="clip-speed" aria-label="播放速度" title="播放速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+<button type="button" id="clip-max" aria-label="全屏播放" title="全屏播放"><svg aria-hidden="true" class="iMaximize" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg><svg aria-hidden="true" class="iMinimize" viewBox="0 0 24 24"><path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/></svg></button>
+</div>
+<div class="phase-data" id="phase-data">
+<table aria-label="本段首步位置误差与阶段预测"><thead><tr><th scope="col">纯仿真 RMSE</th><th scope="col">混合 RMSE</th></tr></thead>
+<tbody><tr><td id="sim-score">95.34</td><td id="mix-score">72.27</td></tr>
+<tr><td id="sim-state"></td><td id="mix-state"></td></tr></tbody></table>
+<div id="phase-tracks"><span>纯仿真</span><canvas width="1200" height="48" id="sim-phases" role="img" aria-label="纯仿真模型阶段预测时间轴"></canvas>
+<span>混合</span><canvas width="1200" height="48" id="mix-phases" role="img" aria-label="混合模型阶段预测时间轴"></canvas></div>
+<div class="phase-key"><span>抓取抬起</span><span id="phase-middle">移至纸盒</span><span>松手撤回</span><span>未计分</span></div>
+</div>
+<div class="mobile-trace" hidden><canvas id="clip-lines" width="1056" height="1080" role="img" aria-label="遥操指令、纯仿真预测与混合预测的六通道同步曲线"></canvas></div>
+</div>
+<p id="clip-note" role="alert" hidden></p>
+<span id="phase-description" class="visually14">真实遥操录像离线回放，以下为两版模型预测，未驱动实物。阶段旁的百分比为该帧最高预测概率，低于 65% 时动作生成回退到整句指令。误差按本段有效帧的六通道首步计算。</span>
+<details><summary>计分方法与适用范围</summary>
+<p>两版模型均使用保存点 29999。取每个有效时刻动作块的第一步，用裁剪前的六通道目标和遥操发送值计算均方根误差。上图汇总同一任务的有效帧，播放器一次只显示一段的结果。视频中灰色区间不计分。</p>
+<p>纸杯录像覆盖到松手，和原清单只看起抓的评估窗口不同。灯泡共 433 帧，计分 384 帧。阶段百分比为模型置信度。低于 65% 时使用整句任务描述，阶段条的深色下沿标出这段回退。两版都以真实画面为输入，执行误差不会改变后续画面。</p></details>
+</div></section>
+</main>
+<footer><div class="wrap"><details id="sources"><summary>项目资料与参考来源</summary>
+<p>首页插图按项目的 Revo2 右手与前臂装配模型绘制，姿势仅作结构示意。演示来自项目内的真机遥操与 Cycles 对照。手部对齐依据右手空载留出、同目标带载回放及冻结批次的逐条记录，详见灵巧手章节。画面与资产对照来自 #4078 画面复核及两类物体的资产卡。采集数字取自双任务生产记录与 VERIFIED_5631.json。模型图依据 experiment_config.py、subtask_model.py、history_memory.py 和推理客户端。</p>
+<p>真仿对齐章节参考 <a href="https://www.genesis.ai/blog/the-role-of-simulation-in-scalable-robotics-genesis-world-10-and-the-path-forward">Genesis 关于仿真在机器人学习中作用的讨论 ↗</a>，分别检查驱动、成像与物体。本文数据来自 Revo2 项目，未使用 Genesis 作为本批仿真后端。</p>
+<div class="links"><a href="https://github.com/makezur/agenticSTAR">agenticSTAR ↗</a><a href="https://www.brainco-hz.com/docs/revolimb-hand/revo2/parameters.html">Revo2 参数 ↗</a><a href="https://github.com/Physical-Intelligence/openpi">openpi ↗</a><a href="https://real2worlds2real.github.io/#worlds">Real2Worlds2Real ↗</a><a href="https://jin-cao-tma.github.io/narcissus/#idea">Narcissus ↗</a></div></details>
+<div class="end"><span>ProstheSim &nbsp; / &nbsp; Revo2</span><a href="#demo">回到演示 ↑</a></div></div></footer>
+<dialog id="focus-figure" aria-labelledby="focus-title">
+<div class="focus-tools"><strong id="focus-title">查看图解</strong><div>
+<button data-size="-1" aria-label="缩小">−</button><button data-size="0">适配</button><button data-size="1" aria-label="放大">+</button>
+<a id="vector-file" href="assets/architecture.svg" target="_blank" rel="noopener">SVG ↗</a><button id="focus-close" aria-label="关闭图解">×</button></div></div>
+<div class="pan" tabindex="0" aria-label="放大后可滚动查看"><img alt="" src="assets/mark.svg"></div>
+</dialog>
+</body></html>
