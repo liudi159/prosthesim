@@ -10,10 +10,10 @@
 <meta name="description" content="ProstheSim 研究面向上肢残障人士的假肢手操作策略学习。通过 Agentic Real2Sim2Real 连接 Revo2 遥操、仿真数据合成、策略训练与离线回放评估。">
 <link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="replay.css">
+<link rel="stylesheet" href="replay.css?v=5631-4">
 <script defer src="app.js"></script>
 <script defer src="stages.js"></script>
-<script defer src="replay.js"></script>
+<script defer src="replay.js?v=5631-4"></script>
 <link rel="stylesheet" href="variations.css">
 <script defer src="variations.js"></script>
 </head>
@@ -416,7 +416,7 @@
 <details><summary>训练记录与版本范围</summary><p>两版各完成 30,000 步训练，最终保存点均为 29999。2026-12-21 03:48（UTC+8）完成离线测试。下文仅报告真实遥操录像上的预测误差，不含实机闭环测试。</p></details>
 </div></section>
 <section class="chapter" id="evaluation"><div class="wrap" id="replay">
-<div class="intro"><div class="number">06　/　OFFLINE EVALUATION</div><h2>真实录像上的策略回放</h2><p>在同一批录像上，比较纯仿真训练与混合训练的首步指令。误差越小，预测越接近遥操记录。这项测试没有驱动假肢。</p></div>
+<div class="intro"><div class="number">06　/　OFFLINE EVALUATION</div><h2>真实录像上的策略回放</h2><p>在同一批录像上，比较纯仿真训练与混合训练的首步指令。误差越小，预测越接近遥操记录。这项测试没有驱动假肢。<a class="sim-jump" href="#sim-replay">观看四段完整操作与阶段预测 ↓</a></p></div>
 <div class="outcomes">
 <div class="outkey"><b>六通道首步 RMSE</b><span>条形范围 0–200 SDK 刻度 · 越低越好</span></div>
 <div class="outplots">
@@ -457,6 +457,33 @@
 <details><summary>计分方法与适用范围</summary>
 <p>两版模型均使用保存点 29999。取每个有效时刻动作块的第一步，用裁剪前的六通道目标和遥操发送值计算均方根误差。上图汇总同一任务的有效帧，播放器一次只显示一段的结果。视频中灰色区间不计分。</p>
 <p>纸杯录像覆盖到松手，和原清单只看起抓的评估窗口不同。灯泡共 433 帧，计分 384 帧。阶段百分比为模型置信度。低于 65% 时使用整句任务描述，阶段条的深色下沿标出这段回退。两版都以真实画面为输入，执行误差不会改变后续画面。</p></details>
+<section id="sim-replay" aria-labelledby="sim-title">
+<div class="replay-head">
+<h3 id="sim-title">完整操作与阶段预测</h3>
+<a href="assets/sim5631-four.mp4" download class="sim-download" aria-label="下载四段完整操作与阶段预测合集，1080p">
+<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 15V3M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5"/></svg>MP4 · 1080p</a>
+</div>
+<p id="sim-caption">左侧是遥操作实录，右侧是纯仿真微调的 π₀.₅ 对同一录像的离线预测。入盒、掉落和入座都是遥操作结果，不代表模型自主执行。这四段不计入上方 RMSE。</p>
+<div class="sim-chapters" role="group" aria-label="选择录像片段">
+<a href="assets/sim5631-four.mp4#t=0" aria-current="true"><img loading="lazy" src="assets/sim5631-4082.jpg" width="52" height="52" alt=""><span>白色纸杯入盒<small>00:00.00</small></span></a>
+<a href="assets/sim5631-four.mp4#t=12.5"><img loading="lazy" src="assets/sim5631-4084.jpg" width="52" height="52" alt=""><span>原色纸杯入盒<small>00:12.50</small></span></a>
+<a href="assets/sim5631-four.mp4#t=25.6"><img loading="lazy" src="assets/sim5631-4087.jpg" width="52" height="52" alt=""><span>灯泡提起后掉落<small>00:25.60</small></span></a>
+<a href="assets/sim5631-four.mp4#t=36.6"><img loading="lazy" src="assets/sim5631-4088.jpg" width="52" height="52" alt=""><span>灯泡入座<small>00:36.60</small></span></a>
+</div>
+<figure id="sim-player">
+<video id="sim-film" width="1920" height="1080" controls muted playsinline preload="none" poster="assets/sim5631-cover.jpg" src="assets/sim5631-four.mp4" aria-label="纸杯与灯泡遥操作实录和纯仿真模型预测" aria-describedby="sim-caption">请用 MP4 链接观看完整录像。</video>
+<div class="transport" hidden>
+<button type="button" class="play" aria-controls="sim-film" aria-label="播放" title="播放">
+<svg class="starticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l13 8-13 8Z" fill="currentColor"/></svg>
+<svg class="pauseicon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5V19M16 5V19" stroke-width="4"/></svg></button>
+<span class="clock">00.00</span>
+<input type="range" min="0" max="51.45" step="0.05" value="0" aria-label="合集进度（秒）" aria-controls="sim-film">
+<span class="endtime">51.45 s</span>
+<button type="button" class="full" title="全屏观看" aria-label="全屏观看"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></button>
+</div>
+</figure>
+<p class="sim-note">SIM 5631 · 检查点 29999 · 1,029 帧。橙线是每帧预测的第一步六通道位置目标，限制在 0–1000。色带标记预测阶段，最高概率低于 65% 时显示灰色。</p>
+</section>
 </div></section>
 </main>
 <footer><div class="wrap"><details id="sources"><summary>项目资料与参考来源</summary>

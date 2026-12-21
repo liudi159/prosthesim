@@ -192,3 +192,73 @@
   load('76');
 })();
 
+// The four additional episodes share one offline video, not the comparison scores.
+(() => {
+  const video = document.getElementById('sim-film');
+  if (!video) return;
+  const player = document.getElementById('sim-player');
+  const bar = player.querySelector('.transport');
+  const seek = bar.querySelector('input'), clock = bar.querySelector('.clock');
+  const play = bar.querySelector('.play'), full = bar.querySelector('.full');
+  const chapters = Array.from(document.querySelectorAll('.sim-chapters a'));
+  const offsets = chapters.map(link => Number(link.hash.slice(3)));
+  function sync() {
+    const t = video.currentTime;
+    const current = offsets.filter(time => t >= time).length - 1;
+    chapters.forEach((link, i) => {
+      if (i === current) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+    seek.value = t;
+    seek.style.setProperty('--at', (100 * t / seek.max) + '%');
+    clock.textContent = t.toFixed(2).padStart(5,'0');
+    bar.classList.toggle('running', !video.paused);
+    play.title = video.ended ? '重播' : video.paused ? '播放' : '暂停';
+    play.setAttribute('aria-label', play.title);
+  }
+  function start() {
+    video.play().catch(err => {
+      if (err.name !== 'AbortError') {
+        video.controls = true;
+        bar.hidden = true;
+      }
+    });
+  }
+  play.onclick = video.onclick = () => video.paused ? start() : video.pause();
+  seek.oninput = () => {
+    video.currentTime = Number(seek.value);
+    if (video.readyState === 0) video.preload = 'auto';
+    sync();
+  };
+  full.onclick = async () => {
+    try {
+      if (document.fullscreenElement === player) await document.exitFullscreen();
+      else if (document.fullscreenEnabled && player.requestFullscreen) await player.requestFullscreen();
+      else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
+      else window.open(video.src,'_blank','noopener');
+    } catch { window.open(video.src,'_blank','noopener'); }
+  };
+  document.addEventListener('fullscreenchange', () => {
+    full.title = document.fullscreenElement === player ? '退出全屏' : '全屏观看';
+    full.setAttribute('aria-label', full.title);
+  });
+  chapters.forEach((link, i) => link.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || video.error) return;
+    event.preventDefault();
+    video.currentTime = offsets[i];
+    start();
+  }));
+  for (const name of ['timeupdate','seeked','loadedmetadata','play','pause','ended']) video.addEventListener(name,sync);
+  for (const other of document.querySelectorAll('#film, #clip')) {
+    video.addEventListener('play', () => other.pause());
+    other.addEventListener('play', () => video.pause());
+  }
+  document.addEventListener('visibilitychange', () => { if (document.hidden) video.pause(); });
+  new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting && !document.fullscreenElement && !video.webkitDisplayingFullscreen) video.pause();
+  }).observe(video);
+  video.controls = false;
+  bar.hidden = false;
+  sync();
+})();
+

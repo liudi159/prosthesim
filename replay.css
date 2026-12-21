@@ -177,6 +177,35 @@ nav a{font-weight:540;color:#4a5656;letter-spacing:.02em}nav a[aria-current],nav
 #replay .clip-tabs{background:#e9edea}
 #replay .clip-tabs button[aria-pressed=true]{background:#fff;color:#175954}
 #replay #comparison-player{margin-bottom:22px}
+.sim-jump{display:block;width:fit-content;margin-top:8px;font-size:15px;font-weight:600;color:var(--teal)}
+.sim-jump:hover,.sim-download:hover{text-decoration:underline;text-underline-offset:4px}
+#sim-replay{margin-top:40px;padding-top:26px;border-top:1px solid #cad6d0}
+#sim-replay .replay-head{margin-bottom:8px;gap:4px 12px}
+#sim-title{letter-spacing:0}
+.sim-download{display:flex;align-items:center;gap:6px;color:var(--teal);font-weight:600;font-size:14px;min-height:36px}
+#sim-caption,.sim-note{color:var(--sub);font-size:15px;line-height:1.75}
+.sim-chapters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:18px 0 12px;gap:8px}
+.sim-chapters a{display:flex;align-items:center;gap:12px;font-size:15px;font-weight:600;line-height:1.45;padding:8px;background:#edf1ee;border:1px solid transparent;border-radius:6px}
+.sim-chapters a:hover{border-color:#84afa6}
+.sim-chapters a[aria-current]{color:#125851;background:#e0f1e9;border-color:var(--teal)}
+.sim-chapters img{width:52px;height:52px;border-radius:3px}
+.sim-chapters small{display:block;font:13px/1.4 var(--mono);color:var(--sub);margin-top:3px}
+#sim-player{border:1px solid var(--stroke);border-radius:6px;overflow:hidden}
+#sim-film{aspect-ratio:16/9;object-fit:contain;cursor:pointer}
+#sim-player:fullscreen{display:flex;flex-direction:column;justify-content:center;background:#0b1723;border:0;border-radius:0}
+#sim-player:fullscreen video{min-height:0;flex:1}
+#sim-player .clock{min-width:5ch}
+.sim-note{margin-top:12px;font-size:14px}
+@media(max-width:860px){
+ .sim-chapters{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:520px){
+ .sim-chapters{gap:6px}
+ .sim-chapters a{font-size:13px;gap:6px;padding:6px}
+ .sim-chapters img{width:36px;height:36px}
+ .sim-chapters small{font-size:12px}
+}
+@media(max-width:348px){.sim-chapters img{display:none}}
 footer{background:#eef2ed}
 .end{color:#526662}
 @media(min-width:821px) and (max-height:850px){
