@@ -14,6 +14,8 @@
 <script defer src="app.js"></script>
 <script defer src="stages.js"></script>
 <script defer src="replay.js"></script>
+<link rel="stylesheet" href="variations.css">
+<script defer src="variations.js"></script>
 </head>
 <body>
 <a class="skip" href="#demo">跳到演示</a>
@@ -310,17 +312,63 @@
 </details></article>
 </div></section>
 <section class="chapter dark" id="collection"><div class="wrap">
-<div class="intro"><div class="number">04　/　DATA COLLECTION</div><h2>数据收集与域随机化</h2><p>纸杯以 #85 为参考，灯泡以 #4078 为参考。每个任务固定手部模型，改变物体和环境后重新求解。一次物理运动只计一条轨迹。</p></div>
-<div class="ledger">
-<div class="count"><span>冻结的双任务仿真轨迹</span><strong>5,631<em> 条</em></strong><p>共 1,424,979 帧仿真观测</p></div>
-<div class="batch"><div><span>空纸杯</span><b>3,000 <i>/ 3,000</i></b></div><div class="rail"><i></i></div>
-<div><span>灯泡</span><b>2,631 <i>/ 3,000</i></b></div><div class="rail"><i style="width:87.7%"></i></div>
-<p>共生产 6,000 条。训练清单先冻结，后续 369 条灯泡未纳入这版训练。</p></div></div>
+<div class="intro"><div class="number">04　/　DATA COLLECTION</div><h2>数据收集与域随机化</h2><p>从训练分区选出 24 条仿真轨迹，每组三条，同步播放。先对比不同起点和尺寸下的抓放路径，再切换光照与干扰物，观察同一动作阶段的画面。</p></div>
+<div class="dr-summary"><div><strong>5,631</strong><span>冻结轨迹</span></div><div><strong>3,000</strong><span>纸杯</span></div><div><strong>2,631</strong><span>灯泡</span></div><div><strong>1,424,979</strong><span>仿真观测帧</span></div></div>
+<p class="dr-disclosure">每项任务生成 3,000 条。后续 369 条灯泡未纳入这版训练。多项条件同时变化，画面差异不能归因于单一参数。</p>
+<article id="variations-cup" class="dr-task" data-dr="cup">
+<div class="dr-top"><h3><span>A</span>空纸杯入盒</h3><div class="dr-sets" role="group" aria-label="空纸杯入盒随机化条件"><button type="button" data-set="cup-x" aria-controls="screen-cup" aria-pressed="true">起点位置</button><button type="button" data-set="cup-size" aria-controls="screen-cup" aria-pressed="false">杯口尺寸</button><button type="button" data-set="cup-light" aria-controls="screen-cup" aria-pressed="false">光照强度</button><button type="button" data-set="cup-angle" aria-controls="screen-cup" aria-pressed="false">光源方向</button></div></div>
+<div class="dr-byline"><span>参考 #85 · 重定时并调整手指目标</span><span>Cycles 仿真　/　10.20 s</span></div>
+<div class="dr-hint">左右滑动或点选数值，比较同一时刻的三条轨迹。</div>
+<div class="dr-base">
+<div class="dr-board" id="screen-cup" data-lane="0">
+<div class="dr-frame">
+<video id="variation-cup" src="assets/variations/cup-x.mp4" poster="assets/variations/cup-x.jpg" width="1440" height="360" muted loop controls playsinline preload="none" aria-label="空纸杯入盒的三条仿真轨迹"></video>
+<div class="dr-hit" hidden><button data-open="0" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/></svg></button><button data-open="1" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/></svg></button><button data-open="2" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/></svg></button></div>
+</div>
+<div class="dr-choices" role="group" aria-label="三条仿真样本"><button type="button" data-lane="0"><b>−36.55 mm</b><span>Y +9.18 mm</span><small>K10_00518</small></button><button type="button" data-lane="1"><b>+0.57 mm</b><span>Y +15.60 mm</span><small>K10_08135</small></button><button type="button" data-lane="2"><b>+36.94 mm</b><span>Y +7.59 mm</span><small>K10_05704</small></button></div>
+<div class="dr-controls" hidden>
+<button type="button" class="dr-play" aria-controls="variation-cup" aria-label="播放空纸杯入盒"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="dr-triangle" d="M6 4l13 8-13 8Z"/><path class="dr-pause" d="M8 5v14m8-14v14"/></svg></button>
+<output aria-live="off">0.00</output>
+<input type="range" min="0" max="10.20" value="0" step="0.01" aria-label="空纸杯入盒对照进度（秒）" aria-controls="variation-cup">
+<span class="dr-duration">10.20 s</span>
+<div class="dr-steps" role="group" aria-label="空纸杯入盒阶段定位"><button type="button" data-jump="0">起点</button><button type="button" data-jump="4.6">抓握</button><button type="button" data-jump="6.8">转移</button><button type="button" data-jump="8.4">松手</button><button type="button" data-jump="9.9">落稳</button></div>
+</div>
+<p class="dr-error" role="alert" hidden>视频暂时无法加载，请重试或<a href="assets/variations/cup-x.mp4">直接打开视频</a>。</p>
+</div></div>
+<p class="dr-note" aria-live="polite"><b>X 偏移</b><span>固定杯口直径 72.10 mm，观察 Revo2 怎样改变接近路径，再把杯子移到同一个纸盒上方。</span></p>
+</article>
+<article id="variations-bulb" class="dr-task" data-dr="bulb">
+<div class="dr-top"><h3><span>B</span>灯泡入座</h3><div class="dr-sets" role="group" aria-label="灯泡入座随机化条件"><button type="button" data-set="bulb-props" aria-controls="screen-bulb" aria-pressed="true">场景干扰</button><button type="button" data-set="bulb-y" aria-controls="screen-bulb" aria-pressed="false">起点位置</button><button type="button" data-set="bulb-size" aria-controls="screen-bulb" aria-pressed="false">灯泡尺寸</button><button type="button" data-set="bulb-light" aria-controls="screen-bulb" aria-pressed="false">光照强度</button></div></div>
+<div class="dr-byline"><span>参考 #4078 · 复用六路手指目标</span><span>Cycles 仿真　/　14.83 s</span></div>
+<div class="dr-hint">左右滑动或点选数值，比较同一时刻的三条轨迹。</div>
+<div class="dr-base">
+<div class="dr-board" id="screen-bulb" data-lane="0">
+<div class="dr-frame">
+<video id="variation-bulb" src="assets/variations/bulb-props.mp4" poster="assets/variations/bulb-props.jpg" width="1272" height="318" muted loop controls playsinline preload="none" aria-label="灯泡入座的三条仿真轨迹"></video>
+<div class="dr-hit" hidden><button data-open="0" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/></svg></button><button data-open="1" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/></svg></button><button data-open="2" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/></svg></button></div>
+</div>
+<div class="dr-choices" role="group" aria-label="三条仿真样本"><button type="button" data-lane="0"><b>0 个</b><span>支撑 134 ms</span><small>001540</small></button><button type="button" data-lane="1"><b>1 个</b><span>支撑 56 ms</span><small>000934</small></button><button type="button" data-lane="2"><b>3 个</b><span>支撑 58 ms</span><small>001391</small></button></div>
+<div class="dr-controls" hidden>
+<button type="button" class="dr-play" aria-controls="variation-bulb" aria-label="播放灯泡入座"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="dr-triangle" d="M6 4l13 8-13 8Z"/><path class="dr-pause" d="M8 5v14m8-14v14"/></svg></button>
+<output aria-live="off">0.00</output>
+<input type="range" min="0" max="14.83" value="0" step="0.01" aria-label="灯泡入座对照进度（秒）" aria-controls="variation-bulb">
+<span class="dr-duration">14.83 s</span>
+<div class="dr-steps" role="group" aria-label="灯泡入座阶段定位"><button type="button" data-jump="0">起点</button><button type="button" data-jump="6.4">抓握</button><button type="button" data-jump="9.2">转移</button><button type="button" data-jump="11.5">入座</button><button type="button" data-jump="12.25">松手</button></div>
+</div>
+<p class="dr-error" role="alert" hidden>视频暂时无法加载，请重试或<a href="assets/variations/bulb-props.mp4">直接打开视频</a>。</p>
+</div></div>
+<p class="dr-note" aria-live="polite"><b>干扰物</b><span>看画面左边的色块和圆环。它们只出现在画面中，不参与碰撞，也不用于判断入座成功。</span></p>
+</article>
+<details id="sample-method"><summary>如何读这些视频和参数？</summary>
+<p>24 条样本均来自 2026 年 12 月 20 日的冻结训练分区。每条都有不同的物理轨迹、腕轨和视频哈希，使用同任务的标定模型。每组三条按原始时间戳拼接，保留完整动作并统一裁切画幅。纸杯每条 204 帧，灯泡每条 309 帧。阶段按钮用于浏览，动作发生的精确时刻以各轨迹为准。</p>
+<p>纸杯的 X、Y 是相对于参考起点的桌面偏移，杯口与质量来自资产设定，光照记录主光倍率、方位角和曝光。灯泡的尺度以基准模型为 100%，光源系数来自着色配置。两种任务的亮度参数不可直接横比。支撑时间取四路回放中松手前已承重的最小值。</p>
+<p>画面含配准的场景背景。空间坐标、物性和光照均为仿真设定，画面未用于测量实物。用画面下方的样本号可在项目的冻结索引中查回对应条件与验收记录。视频经过展示转码，不含遥操原片或动作文件。</p></details>
+<div class="dr-pipeline"><h3>一条轨迹如何进入数据集</h3><span>5,631 条轨迹　·　22,524 组回放</span></div>
 <ol class="steps">
 <li><b>改变物理条件</b><p>同步更新尺寸、质量、惯量与碰撞体，按新位置求解腕部轨迹。</p></li>
 <li><b>四路回放筛选</b><p>MuJoCo 与 Newton SolverMuJoCo 各跑 125 / 250 μs，检查任务事件。</p></li>
-<li><b>生成画面</b><p>采用通过复核的 MuJoCo 125 μs 状态，变化灯光与相机，用 Cycles 出图。</p></li>
-<li><b>核验再分组</b><p>按物理轨迹、腕轨、视频分别去重。仅改变光照或视角不增加轨迹数。</p></li></ol>
+<li><b>生成画面</b><p>采用通过复核的 MuJoCo 125 μs 状态，按任务配置灯光和机位，用 Cycles 出图。</p></li>
+<li><b>核验再分组</b><p>按物理轨迹、腕轨和视频分别去重。仅改变光照或视角不增加轨迹数。</p></li></ol>
 <details><summary>随机化范围与任务验收标准</summary><div class="tablebox"><table class="domains"><caption>两类任务如何变化</caption><thead><tr><th>变化项</th><th>纸杯 · 入库范围</th><th>灯泡 · 候选范围</th></tr></thead>
 <tbody><tr><th>尺寸与质量</th><td>杯口 70.65–74.87 mm，杯高 71.75–76.04 mm，质量 4.19–4.71 g</td><td>基准尺度 ±1.05%，同步更新质量、质心、惯量和四个碰撞体</td></tr>
 <tr><th>起始姿态</th><td>X ±37 mm，Y ±26 mm，偏航约 ±4°</td><td>X ±25 mm，Y ±21 mm，偏航 ±6°，失败后可收窄</td></tr>
@@ -416,6 +464,7 @@
 <p>真仿对齐章节参考 <a href="https://www.genesis.ai/blog/the-role-of-simulation-in-scalable-robotics-genesis-world-10-and-the-path-forward">Genesis 关于仿真在机器人学习中作用的讨论 ↗</a>，分别检查驱动、成像与物体。本文数据来自 Revo2 项目，未使用 Genesis 作为本批仿真后端。</p>
 <div class="links"><a href="https://github.com/makezur/agenticSTAR">agenticSTAR ↗</a><a href="https://www.brainco-hz.com/docs/revolimb-hand/revo2/parameters.html">Revo2 参数 ↗</a><a href="https://github.com/Physical-Intelligence/openpi">openpi ↗</a><a href="https://real2worlds2real.github.io/#worlds">Real2Worlds2Real ↗</a><a href="https://jin-cao-tma.github.io/narcissus/#idea">Narcissus ↗</a></div></details>
 <div class="end"><span>ProstheSim &nbsp; / &nbsp; Revo2</span><a href="#demo">回到演示 ↑</a></div></div></footer>
+<dialog id="dr-zoom" aria-labelledby="dr-dialog-title"><div class="dr-zoom-head"><strong id="dr-dialog-title">查看仿真轨迹</strong><button type="button" aria-label="关闭单条回放" autofocus>关闭 ×</button></div></dialog>
 <dialog id="focus-figure" aria-labelledby="focus-title">
 <div class="focus-tools"><strong id="focus-title">查看图解</strong><div>
 <button data-size="-1" aria-label="缩小">−</button><button data-size="0">适配</button><button data-size="1" aria-label="放大">+</button>
